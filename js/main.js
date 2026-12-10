@@ -1,0 +1,101 @@
+const header = document.querySelector("header");
+
+const isMainPage = window.location.pathname.includes("index");
+
+const links = [
+  { title: "О сериале", href: "pages/about.html" },
+  { title: "Команда", href: "pages/team.html" },
+  { title: "Сезоны", href: "pages/seasons.html" },
+  { title: "Красный Джон", href: "pages/red_john.html" },
+  { title: "Детали", href: "pages/details.html" },
+];
+
+const generateLinks = () => {
+  return links
+    .map((link) => {
+      return `<a href="${isMainPage ? link.href : "../" + link.href}">${link.title}</a>`;
+    })
+    .join("");
+};
+
+const generateHeader = () => {
+  header.innerHTML = `
+  <div class="container header__inner">
+    <a class="logo" href="${isMainPage ? "index.html" : "../index.html"}">Мента<span>лист</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        ${generateLinks()}
+      </nav>
+  </div>
+    `;
+};
+
+generateHeader();
+
+const footer = document.querySelector("footer");
+const footerBase = isMainPage ? "" : "../";
+
+const generateFooterLinks = () => {
+  return links
+    .map(
+      (link) =>
+        `<li><a href="${footerBase}${link.href}">${link.title}</a></li>`,
+    )
+    .join("");
+};
+
+const generateFooter = () => {
+  footer.innerHTML = `
+  <div class="container footer__main">
+    <div class="footer__brand">
+      <a class="logo" href="${footerBase}index.html">Мента<span>лист</span></a>
+      <p class="footer__tagline">Он не читает мысли.<br />Он замечает всё.</p>
+      <p class="footer__about">
+        Неофициальный фан-сайт о детективном сериале: герои, сезоны
+        и главная загадка Красного Джона.
+      </p>
+      <ul class="footer__chips">
+        <li>CBS</li>
+        <li>2008–2015</li>
+        <li>7 сезонов</li>
+        <li>151 серия</li>
+      </ul>
+    </div>
+
+    <nav class="footer__col" aria-label="Разделы сайта">
+      <h3 class="footer__title">Разделы</h3>
+      <ul class="footer__list">
+        ${generateFooterLinks()}
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h3 class="footer__title">Досье</h3>
+      <dl class="footer__facts">
+        <div><dt>Оригинал</dt><dd>The Mentalist</dd></div>
+        <div><dt>Канал</dt><dd>CBS</dd></div>
+        <div><dt>Создатель</dt><dd>Бруно Хеллер</dd></div>
+        <div><dt>Премьера</dt><dd>23.09.2008</dd></div>
+        <div><dt>Финал</dt><dd>18.02.2015</dd></div>
+      </dl>
+    </div>
+
+    <aside class="footer__case">
+      <p class="footer__title">Дело не закрыто</p>
+      <h3>Красный Джон</h3>
+      <p>Неуловимый убийца, ради которого Джейн пришёл в CBI.</p>
+      <a class="button button--red" href="${footerBase}pages/red_john.html">Открыть дело</a>
+    </aside>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>© ${new Date().getFullYear()} Менталист. Неофициальный фан-сайт, права на сериал принадлежат их владельцам.</p>
+      <a class="footer__top" href="#">Наверх ↑</a>
+    </div>
+  </div>
+
+  <span class="footer__mark" aria-hidden="true">Менталист</span>
+  `;
+};
+
+if (footer) generateFooter();

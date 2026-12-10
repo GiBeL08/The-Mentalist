@@ -1,0 +1,449 @@
+/* =============== О сериале =============== */
+
+/* ---------- Заголовок страницы ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 90px;
+  border-bottom: 2px solid var(--ink);
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  right: -130px;
+  top: -70px;
+  width: 600px;
+  height: 600px;
+  background: var(--splash) center / contain no-repeat;
+  pointer-events: none;
+}
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.crumbs a:hover {
+  color: var(--red);
+}
+.page-hero__title {
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.95;
+  margin-bottom: 28px;
+}
+.page-hero__title em {
+  display: block;
+  color: var(--red);
+  font-style: normal;
+}
+.page-hero__lead {
+  max-width: 560px;
+  font-size: 19px;
+}
+
+/* ---------- Заголовок секции ---------- */
+.section-head {
+  max-width: 700px;
+  margin-bottom: 54px;
+}
+.section-head .title {
+  margin-bottom: 20px;
+}
+.section-head p:last-child:not(.label) {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* ---------- Паспорт + сюжет ---------- */
+.dossier {
+  display: grid;
+  grid-template-columns: 370px 1fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.passport {
+  position: sticky;
+  top: 100px;
+  margin-top: 26px;
+  padding: 34px 30px 32px;
+  background: var(--card);
+  border: 1px solid rgba(24, 20, 17, 0.2);
+  box-shadow: var(--shadow);
+}
+.passport::before {
+  content: "Досье";
+  position: absolute;
+  left: 24px;
+  top: -27px;
+  padding: 5px 20px 3px;
+  background: var(--card);
+  border: 1px solid rgba(24, 20, 17, 0.2);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  font: 500 12px/1.6 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.passport__title {
+  font-size: 36px;
+}
+.passport__sub {
+  margin: 4px 0 22px;
+  color: var(--red);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.passport__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+.passport dt {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  align-self: center;
+}
+.passport dd {
+  font-weight: 600;
+  text-align: right;
+}
+.stamp {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 5px 16px 3px;
+  transform: rotate(-7deg);
+  border: 3px double var(--red);
+  color: var(--red);
+  font: 700 18px/1.3 var(--display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: var(--worn);
+  mask-image: var(--worn);
+}
+
+.story {
+  display: grid;
+  gap: 22px;
+  font-size: 18px;
+}
+.story .title {
+  margin-bottom: 8px;
+}
+.story strong {
+  font-weight: 600;
+  background: linear-gradient(transparent 58%, rgba(214, 38, 50, 0.3) 58%);
+}
+.quote {
+  margin: 14px 0;
+  padding: 4px 0 4px 28px;
+  border-left: 4px solid var(--red);
+  font: 600 clamp(30px, 3.4vw, 42px)/1.1 var(--hand);
+  color: var(--red);
+  transform: rotate(-1deg);
+}
+
+/* ---------- Приёмы менталиста ---------- */
+.methods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.methods article {
+  padding: 28px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.methods article:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--red);
+}
+.methods span {
+  color: var(--red);
+  font: 700 46px/1 var(--hand);
+}
+.methods h3 {
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 12px 0 10px;
+}
+.methods p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Формула серии ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-top: 30px;
+  counter-increment: step;
+}
+.steps li::before {
+  content: "0" counter(step);
+  display: block;
+  margin-bottom: 12px;
+  font: 700 64px/1 var(--display);
+  color: var(--red);
+}
+.steps li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: -28px;
+  height: 4px;
+  background: var(--ink);
+}
+.steps li:last-child::after {
+  right: 0;
+}
+.steps h3 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.steps p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Две линии ---------- */
+.threads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.thread {
+  padding: 42px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.thread--red {
+  background-color: var(--red);
+  background-image: var(--grain);
+  color: var(--card);
+}
+.thread__tag {
+  margin-bottom: 14px;
+  font: 500 12px/1.3 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.thread--red .thread__tag {
+  color: var(--tape);
+}
+.thread h3 {
+  font-size: 42px;
+  margin-bottom: 14px;
+}
+.thread p:not(.thread__tag) {
+  color: var(--muted);
+}
+.thread--red p:not(.thread__tag) {
+  color: #f0e3d8;
+}
+.thread ul {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.thread li::before {
+  content: "—";
+  margin-right: 10px;
+  color: var(--red);
+  font-weight: 700;
+}
+.thread--red li::before {
+  color: var(--tape);
+}
+
+/* ---------- Причины ---------- */
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.reasons article {
+  position: relative;
+  padding: 34px 30px 30px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(24, 20, 17, 0.15);
+  transition: transform 0.3s;
+}
+.reasons article:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+.reasons article:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+.reasons article:hover {
+  transform: rotate(0) translateY(-8px);
+}
+.reasons article::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 80px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--tape);
+  opacity: 0.9;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 25%,
+    100% 50%,
+    98% 75%,
+    100% 100%,
+    0 100%,
+    2% 75%,
+    0 50%,
+    2% 25%
+  );
+}
+.reasons span {
+  color: var(--red);
+  font: 700 44px/1 var(--hand);
+}
+.reasons h3 {
+  font-size: 30px;
+  margin: 10px 0 10px;
+}
+.reasons p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- Призыв ---------- */
+.cta {
+  position: relative;
+  margin: 20px 0;
+  padding: 120px 0 130px;
+  text-align: center;
+  color: var(--card);
+  background-color: var(--red);
+  background-image:
+    var(--grain), radial-gradient(ellipse at center, #c8171f 0%, #8d0b12 100%);
+  clip-path: var(--torn);
+}
+.cta__inner {
+  max-width: 720px;
+}
+.cta .label {
+  margin-bottom: 26px;
+}
+.cta .title {
+  margin-bottom: 16px;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+.cta .title::after {
+  display: none;
+}
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 36px;
+}
+.cta .button {
+  color: var(--card);
+  border-color: var(--card);
+}
+.cta .button:hover {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.cta .button--red {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 rgba(245, 240, 229, 0.35);
+}
+.cta .button--red:hover {
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 7px 7px 0 var(--tape);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1000px) {
+  .dossier {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .passport {
+    position: relative;
+    top: 0;
+    max-width: 460px;
+  }
+  .methods,
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps li::after {
+    right: 0;
+  }
+  .page-hero::after {
+    opacity: 0.55;
+    width: 480px;
+    height: 480px;
+  }
+}
+@media (max-width: 800px) {
+  .threads,
+  .reasons {
+    grid-template-columns: 1fr;
+  }
+  .thread {
+    padding: 30px;
+  }
+}
+@media (max-width: 560px) {
+  .page-hero {
+    padding: 48px 0 56px;
+  }
+  .crumbs {
+    margin-bottom: 28px;
+  }
+  .methods,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .cta {
+    padding: 90px 0 100px;
+  }
+}

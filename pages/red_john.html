@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Красный Джон — Менталист</title>
+
+    <link rel="stylesheet" href="../css/core.css" />
+    <link rel="stylesheet" href="../css/red_john.css" />
+  </head>
+  <body>
+    <header class="header"></header>
+
+    <main>
+      <!-- Заголовок страницы -->
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <div>
+            <nav class="crumbs" aria-label="Хлебные крошки">
+              <a href="../index.html">Главная</a><span>/</span
+              ><span>Красный Джон</span>
+            </nav>
+            <p class="label">Дело №&nbsp;1</p>
+            <h1 class="page-hero__title">Красный <em>Джон</em></h1>
+            <p class="page-hero__lead">
+              Серийный убийца, из-за которого Патрик Джейн оказался в CBI. Здесь
+              собрано то, что известно с самого начала, а главные тайны скрыты
+              под грифом.
+            </p>
+          </div>
+
+          <div class="stamp" aria-hidden="true">
+            <span>Дело</span>
+            <strong>не закрыто</strong>
+            <small>CBI · Калифорния</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Досье и вопросы -->
+      <section class="section">
+        <div class="container case">
+          <!-- Досье -->
+          <article class="file">
+            <p class="label">Досье</p>
+
+            <!-- ФОТО: когда-нибудь можно заменить div.slot на img -->
+            <div class="file__photo">
+              <div class="slot" aria-hidden="true">
+                <span>?</span>
+                <small>Фото отсутствует</small>
+              </div>
+            </div>
+
+            <dl class="file__list">
+              <div>
+                <dt>Имя</dt>
+                <dd>«Красный Джон»</dd>
+              </div>
+              <div>
+                <dt>Настоящее имя</dt>
+                <dd><span class="redact">засекречено</span></dd>
+              </div>
+              <div>
+                <dt>Приметы</dt>
+                <dd><span class="redact">засекречено</span></dd>
+              </div>
+              <div>
+                <dt>Метка</dt>
+                <dd>рисует знак кровью жертвы на стене</dd>
+              </div>
+              <div>
+                <dt>Связан с</dt>
+                <dd>Патрик Джейн</dd>
+              </div>
+              <div>
+                <dt>Статус</dt>
+                <dd>разыскивается</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Вопросы -->
+          <div class="questions">
+            <div class="section-head">
+              <p class="label">Без ответа</p>
+              <h2 class="title">Вопросы следствия</h2>
+            </div>
+
+            <ol class="q-list">
+              <li>
+                <span>01</span>
+                <p>Кто скрывается за этим именем и где его искать?</p>
+              </li>
+              <li>
+                <span>02</span>
+                <p>Почему он выбрал именно семью Джейна?</p>
+              </li>
+              <li>
+                <span>03</span>
+                <p>Действует ли он в одиночку или у него есть помощники?</p>
+              </li>
+              <li>
+                <span>04</span>
+                <p>Как далеко он готов зайти в игре с Джейном?</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Хронология дела -->
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-head">
+            <p class="label">Хронология</p>
+            <h2 class="title">История дела</h2>
+            <p>Только то, что известно с первых серий, без раскрытия сюжета.</p>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step__tag">До сериала</span>
+              <h3>Всё началось с эфира</h3>
+              <p>
+                Джейн был известным телеэкстрасенсом. Он публично высмеял убийцу
+                в эфире, а тот ответил на это самым страшным образом: убил жену
+                и дочь Патрика.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step__tag">Сезон 1</span>
+              <h3>Джейн в CBI</h3>
+              <p>
+                Патрик помогает полиции Калифорнии раскрывать дела, а сам ждёт
+                одного: возможности добраться до Красного Джона.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step__tag">Сезон 2</span>
+              <h3>Дело забирают</h3>
+              <p>
+                Расследование передают новой команде под руководством Сэма
+                Боско. Джейн и Лисбон остаются не у дел, но не сдаются.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step__tag">Сезон 3</span>
+              <h3>Враг рядом</h3>
+              <p>
+                Подозреваемого поджигают в камере, а одного из агентов CBI
+                выставляют Красным Джоном. Патрик понимает, что противник ближе,
+                чем казалось.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Спойлер -->
+      <section class="section">
+        <div class="container">
+          <div class="verdict">
+            <p class="label">Осторожно</p>
+            <h2 class="title">Чем всё закончилось?</h2>
+            <p class="verdict__warn">
+              Ниже раскрывается важный поворот сюжета. Если вы ещё не дошли до
+              6-го сезона, лучше не открывайте.
+            </p>
+
+            <details class="spoiler">
+              <summary>Показать спойлер</summary>
+              <p>
+                В 8-й серии 6-го сезона, которая так и называется «Red John»,
+                дело Красного Джона закрывается. После этого в историю вступает
+                ФБР, CBI закрывают, и сериал берёт новый курс. Кто именно
+                скрывался за именем, здесь не раскрывается: это стоит увидеть
+                самому.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
