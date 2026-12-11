@@ -1,6 +1,7 @@
 const header = document.querySelector("header");
 
-const isMainPage = window.location.pathname.includes("index");
+// const isMainPage = window.location.pathname.includes("index");
+const isMainPage = !window.location.pathname.includes("/pages/");
 
 const links = [
   { title: "О сериале", href: "pages/about.html" },
@@ -8,6 +9,7 @@ const links = [
   { title: "Сезоны", href: "pages/seasons.html" },
   { title: "Красный Джон", href: "pages/red_john.html" },
   { title: "Детали", href: "pages/details.html" },
+  { title: "Расследование", href: "pages/investigation.html" },
 ];
 
 const generateLinks = () => {
