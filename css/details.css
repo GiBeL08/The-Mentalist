@@ -132,16 +132,11 @@
   color: var(--muted);
 }
 
-/* ---------- Паспорт и приёмы ---------- */
-.duo {
-  display: grid;
-  grid-template-columns: 440px 1fr;
-  gap: 64px;
-  align-items: start;
-}
-
+/* ---------- Паспорт ---------- */
 .file {
   position: relative;
+  max-width: 620px;
+  margin-inline: auto;
   padding: 36px 28px 20px;
   background: var(--card);
   border: 2px solid var(--ink);
@@ -175,10 +170,6 @@
     4% 88%,
     0 100%
   );
-}
-
-.file .label {
-  margin-bottom: 14px;
 }
 
 .file__list {
@@ -215,9 +206,9 @@
 
 /* приёмы */
 .tricks {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -232,10 +223,6 @@
   background: var(--card);
   border: 2px solid var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
-}
-
-.tricks li:nth-child(even) {
-  margin-left: 24px;
 }
 
 .tricks span {
@@ -388,13 +375,8 @@
 
 /* ---------- Адаптив ---------- */
 @media (max-width: 1000px) {
-  .duo {
+  .tricks {
     grid-template-columns: 1fr;
-    gap: 56px;
-  }
-
-  .file {
-    max-width: 520px;
   }
 
   .facts {
@@ -438,10 +420,6 @@
     grid-template-columns: 1fr;
   }
 
-  .tricks li:nth-child(even) {
-    margin-left: 0;
-  }
-
   .tricks li {
     grid-template-columns: 48px 1fr;
     gap: 12px;
@@ -454,5 +432,157 @@
 
   .trail {
     padding: 56px 20px 48px;
+  }
+}
+
+/* =========================================================
+   Слайдер с вкладками
+   Переключение через display: none / block
+   ========================================================= */
+
+/* Вкладки */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.tabs__btn {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 22px 10px;
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.tabs__btn span {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  transition: color 0.2s;
+}
+
+.tabs__btn:hover {
+  background: var(--tape);
+}
+
+/* Активная вкладка — класс из JavaScript */
+.tabs__btn.is-active {
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 4px 4px 0 var(--red);
+  transform: translate(-2px, -2px);
+}
+
+.tabs__btn.is-active span {
+  color: var(--tape);
+}
+
+/* Окно слайдера */
+.slider__viewport {
+  overflow: hidden;
+}
+
+.slider__track {
+  display: block;
+  min-height: 0;
+}
+
+/* Все панели скрыты */
+.slider__panel {
+  display: none;
+  padding: 36px 14px 40px;
+}
+
+/* Показываем только активную панель */
+.slider__panel.is-active {
+  display: block;
+}
+
+/* Стрелки и счётчик */
+.slider__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 8px;
+}
+
+.slider__arrow {
+  width: 52px;
+  height: 46px;
+  font: 600 22px/1 var(--display);
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.slider__arrow:hover:not(:disabled) {
+  color: #fff;
+  background: var(--red);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.slider__arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.slider__count {
+  min-width: 80px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--muted);
+}
+
+.slider__count b {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--red);
+}
+
+@media (max-width: 700px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tabs__btn {
+    justify-content: center;
+    padding: 10px 8px 9px;
+    font-size: 16px;
+  }
+
+  .slider__panel {
+    padding: 28px 6px 32px;
   }
 }

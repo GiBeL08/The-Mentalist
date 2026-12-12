@@ -152,3 +152,98 @@ if (headerInner && mainNav) {
       a.setAttribute("aria-current", "page");
   });
 }
+
+const tabSliderButtons = document.querySelectorAll(".tabs__btn");
+const tabSliderPanel = document.querySelectorAll(".slider__panel");
+
+const hide = () => {
+  tabSliderButtons.forEach((button) => {
+    button.classList.remove("is-active");
+  });
+
+  tabSliderPanel.forEach((panel) => {
+    panel.classList.remove("is-active");
+  });
+};
+
+const show = (i) => {
+  tabSliderButtons[i].classList.add("is-active");
+  tabSliderPanel[i].classList.add("is-active");
+};
+
+hide();
+show(0);
+
+tabSliderButtons.forEach((button, index) => {
+  button.onclick = () => {
+    hide();
+    show(index);
+  };
+});
+
+const sliderPrev = document.querySelector("#slider-prev");
+const sliderNext = document.querySelector("#slider-next");
+const sliderCurrent = document.querySelector("#slider-current");
+
+const updateSliderNavigation = () => {
+  const activeIndex = [...tabSliderPanel].findIndex((panel) =>
+    panel.classList.contains("is-active"),
+  );
+
+  sliderCurrent.textContent = String(activeIndex + 1).padStart(2, "0");
+
+  sliderPrev.disabled = activeIndex === 0;
+  sliderNext.disabled = activeIndex === tabSliderPanel.length - 1;
+};
+
+const changeSlide = (direction) => {
+  const activeIndex = [...tabSliderPanel].findIndex((panel) =>
+    panel.classList.contains("is-active"),
+  );
+
+  const nextIndex = activeIndex + direction;
+
+  if (nextIndex < 0 || nextIndex >= tabSliderPanel.length) {
+    return;
+  }
+
+  hide();
+  show(nextIndex);
+  updateSliderNavigation();
+};
+
+sliderPrev.addEventListener("click", () => {
+  changeSlide(-1);
+});
+
+sliderNext.addEventListener("click", () => {
+  changeSlide(1);
+});
+
+tabSliderButtons.forEach((button) => {
+  button.addEventListener("click", updateSliderNavigation);
+});
+
+updateSliderNavigation();
+
+const sliderTrack = document.querySelector(".slider__track");
+
+const setSliderHeight = () => {
+  const maxHeight = Math.max(
+    ...[...tabSliderPanel].map((panel) => {
+      const previousDisplay = panel.style.display;
+
+      panel.style.display = "block";
+      const height = panel.scrollHeight;
+      panel.style.display = previousDisplay;
+
+      return height;
+    }),
+  );
+
+  sliderTrack.style.minHeight = `${maxHeight}px`;
+};
+
+setSliderHeight();
+
+window.addEventListener("resize", setSliderHeight);
