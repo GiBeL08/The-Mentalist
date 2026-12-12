@@ -1,230 +1,213 @@
 /* =========================================================
-   Игра «Ночь в театре» — доска улик
-   Весь код в одной функции, чтобы не конфликтовать
-   с переменными из main.js (header, footer, links).
+   Игра «Расследование»: выбор дела, осмотр места, доска улик.
+   Данные дел лежат в js/cases.js.
+   Весь код в одной функции, чтобы не конфликтовать с
+   переменными из main.js (header, footer, links).
    ========================================================= */
 (function () {
   "use strict";
 
-  /* ---------- Данные дела ---------- */
-  const evidence = [
-    {
-      id: "clock",
-      title: "Часы директора",
-      text: "Стекло разбито, стрелки застыли на 22:10.",
-      start: [0.0, 0.03],
-      rot: -2,
-    },
-    {
-      id: "note",
-      title: "Записка",
-      text: "«Жду в кабинете в 22:00. Принесите книгу выручки. В. Л.»",
-      start: [0.34, 0.09],
-      rot: 1.5,
-    },
-    {
-      id: "ledger",
-      title: "Книга выручки",
-      text: "Её ведёт администратор. Из книги вырваны листы за три месяца.",
-      start: [0.67, 0.02],
-      rot: -1,
-    },
-    {
-      id: "cufflink",
-      title: "Запонка",
-      text: "Серебряная запонка с гравировкой «П. Г.» лежала под столом.",
-      start: [1.0, 0.1],
-      rot: 2,
-    },
-    {
-      id: "camera",
-      title: "Запись со сцены",
-      text: "22:00–22:20: на сцене Инга Ветрова, у кулис Марта Седова подаёт актёру плащ.",
-      start: [0.02, 0.62],
-      rot: 1.5,
-    },
-    {
-      id: "bar",
-      title: "Чек из бара",
-      text: "Бар на другом конце квартала. Время 22:05, подпись А. Беляева.",
-      start: [0.36, 0.7],
-      rot: -2,
-    },
-    {
-      id: "keys",
-      title: "Журнал ключей",
-      text: "Ключ от кабинета директора выдан в 21:50. Подпись «П. Г.».",
-      start: [0.69, 0.6],
-      rot: 1,
-    },
-    {
-      id: "cloak",
-      title: "Тёмный плащ",
-      text: "Из костюмерной. На рукаве тёмное пятно.",
-      start: [0.98, 0.68],
-      rot: -1.5,
-    },
-  ];
+  const CASES = window.MENTALIST_CASES || [];
+  const LEVELS = ["", "Лёгкое", "Среднее", "Сложное", "Эксперт"];
+  const STORE = "mentalist-cases-v1";
+  const CARD_W = 184;
+  const CARD_H = 170;
 
-  const suspects = [
-    {
-      id: "belyaev",
-      name: "Артур Беляев",
-      role: "Режиссёр",
-      said: "Вышел из театра «подышать» около 22:00 и вернулся к 22:40.",
-    },
-    {
-      id: "vetrova",
-      name: "Инга Ветрова",
-      role: "Актриса",
-      said: "Репетировала финал и никуда не уходила со сцены. Свидетелей нет.",
-    },
-    {
-      id: "gromov",
-      name: "Павел Громов",
-      role: "Администратор",
-      said: "До 22:30 сводил кассу у себя в конторе.",
-    },
-    {
-      id: "sedova",
-      name: "Марта Седова",
-      role: "Костюмер",
-      said: "Весь вечер помогала актёрам за кулисами.",
-    },
-  ];
+  const $ = (id) => document.getElementById(id);
+  const selectScreen = $("screen-select");
+  const caseScreen = $("screen-case");
+  if (!selectScreen || !CASES.length) return;
 
-  const culprit = "gromov";
+  const heroEl = document.querySelector(".page-hero");
+  const foldersEl = $("folders");
+  const board = $("board");
+  const svg = $("threads");
+  const sceneEl = $("scene");
+  const suspectsEl = $("suspects");
+  const notesEl = $("notes");
+  const toastEl = $("toast");
+  const accuseBtn = $("accuse");
+  const accuseHint = $("accuse-hint");
+  const statsEl = $("stats");
+  const tabCount = $("tab-count");
+  const dialog = $("verdict");
+  const dialogBox = $("verdict-box");
 
-  // effect: "clear" снимает подозрение, "blame" добавляет
-  const links = [
-    {
-      id: "L1",
-      a: "clock",
-      b: "camera",
-      suspect: "vetrova",
-      effect: "clear",
-      text: "Директор погиб в 22:10, а Инга в это время была на сцене на камеру. Она не могла быть в кабинете.",
-    },
-    {
-      id: "L2",
-      a: "clock",
-      b: "bar",
-      suspect: "belyaev",
-      effect: "clear",
-      text: "В 22:05 Беляев расплачивался в баре на другом конце квартала. За пять минут он бы не вернулся.",
-    },
-    {
-      id: "L3",
-      a: "cloak",
-      b: "camera",
-      suspect: "sedova",
-      effect: "clear",
-      text: "Пятно на плаще — театральная краска: плащ был в сцене, а Марта подавала его актёру на глазах у камеры.",
-    },
-    {
-      id: "L4",
-      a: "note",
-      b: "ledger",
-      suspect: "gromov",
-      effect: "blame",
-      text: "Директор требовал принести книгу выручки. Он подозревал растрату, а книгу ведёт администратор.",
-    },
-    {
-      id: "L5",
-      a: "note",
-      b: "keys",
-      suspect: "gromov",
-      effect: "blame",
-      text: "Встреча назначена на 22:00, а ключ от кабинета Громов взял на десять минут раньше.",
-    },
-    {
-      id: "L6",
-      a: "cufflink",
-      b: "ledger",
-      suspect: "gromov",
-      effect: "blame",
-      text: "Запонка Громова лежала у стола директора, и именно из его книги вырваны листы.",
-    },
-  ];
+  /* ---------- Прогресс (сохраняется в браузере) ---------- */
+  function loadProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(STORE)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveProgress(p) {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(p));
+    } catch (e) {
+      /* браузер не разрешает хранение: играть можно и без него */
+    }
+  }
 
-  const MIN_LINKS = 3;
-
-  /* ---------- Элементы ---------- */
-  const board = document.getElementById("board");
-  const svg = document.getElementById("threads");
-  const suspectsEl = document.getElementById("suspects");
-  const notesEl = document.getElementById("notes");
-  const toastEl = document.getElementById("toast");
-  const accuseBtn = document.getElementById("accuse");
-  const accuseHint = document.getElementById("accuse-hint");
-  const statFound = document.getElementById("stat-found");
-  const statMiss = document.getElementById("stat-miss");
-  const statTotal = document.getElementById("stat-total");
-  const dialog = document.getElementById("verdict");
-  const dialogBox = document.getElementById("verdict-box");
-
-  if (!board) return;
-
-  /* ---------- Состояние ---------- */
-  let selected = null; // id выбранной улики
+  /* ---------- Состояние текущего дела ---------- */
+  let cur = null;
+  let selected = null;
   let found = new Set(); // найденные связи
-  let lines = []; // нити: { a, b, kind }
+  let spotsFound = new Set(); // найденные детали на фото
+  let lines = [];
   let misses = 0;
+  let sceneMisses = 0;
+  let hints = 0;
   let finished = false;
   let zTop = 10;
   let toastTimer = null;
-  const pos = {}; // положение карточек (доли от 0 до 1)
-  const cards = {};
-  const state = {}; // состояние подозреваемых
+  let pos = {};
+  let cards = {};
+  let state = {};
 
   const canDrag = () => window.matchMedia("(min-width: 861px)").matches;
+  const stars = (n) => "★".repeat(n) + "☆".repeat(4 - n);
+  const esc = (s) =>
+    String(s).replace(
+      /[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+    );
 
-  /* ---------- Создание карточек ---------- */
-  evidence.forEach((item, i) => {
-    const card = document.createElement("article");
-    card.className = "clue";
-    card.dataset.id = item.id;
-    card.style.setProperty("--rot", item.rot + "deg");
-    card.innerHTML =
-      '<button class="pin" type="button" aria-label="Выбрать улику: ' +
-      item.title +
-      '"></button>' +
-      '<span class="clue__n">Улика ' +
-      String(i + 1).padStart(2, "0") +
-      "</span>" +
-      '<h3 class="clue__title">' +
-      item.title +
-      "</h3>" +
-      '<p class="clue__text">' +
-      item.text +
-      "</p>";
-    board.appendChild(card);
-    cards[item.id] = card;
+  /* ---------- Папки ---------- */
+  function renderFolders() {
+    const progress = loadProgress();
+    foldersEl.innerHTML = "";
 
-    card.querySelector(".pin").addEventListener("click", () => onPin(item.id));
-    enableDrag(card, item.id);
-  });
-
-  statTotal.textContent = links.length;
-
-  /* ---------- Раскладка ---------- */
-  function resetPositions() {
-    evidence.forEach((item) => {
-      pos[item.id] = { x: item.start[0], y: item.start[1] };
+    CASES.forEach((c, i) => {
+      const done = progress[c.id];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className =
+        "folder folder--l" +
+        c.level +
+        (done ? " is-done" : "") +
+        (c.secret ? " folder--secret" : "");
+      btn.dataset.case = c.id;
+      btn.innerHTML =
+        '<span class="folder__tab">Дело №' +
+        String(i + 1).padStart(2, "0") +
+        "</span>" +
+        '<span class="folder__body">' +
+        '<span class="folder__level">' +
+        stars(c.level) +
+        " " +
+        LEVELS[c.level] +
+        "</span>" +
+        '<span class="folder__title">' +
+        esc(c.title) +
+        "</span>" +
+        '<span class="folder__text">' +
+        esc(c.tagline) +
+        "</span>" +
+        '<span class="folder__meta">' +
+        c.suspects.length +
+        " подозреваемых · " +
+        c.evidence.length +
+        " улик</span>" +
+        (done
+          ? '<span class="folder__stamp">Раскрыто · ' +
+            "★".repeat(done) +
+            "</span>"
+          : "") +
+        (c.secret ? '<span class="folder__secret">Секретно</span>' : "") +
+        "</span>";
+      btn.addEventListener("click", () => openCase(c));
+      foldersEl.appendChild(btn);
     });
   }
 
-  function layout() {
-    const drag = canDrag();
-    board.classList.toggle("is-free", drag);
+  /* ---------- Открытие дела ---------- */
+  function openCase(c) {
+    cur = c;
+    selectScreen.hidden = true;
+    heroEl.hidden = true;
+    caseScreen.hidden = false;
 
-    evidence.forEach((item) => {
+    $("case-num").textContent =
+      "Дело №" + String(CASES.indexOf(c) + 1).padStart(2, "0");
+    $("case-title").textContent = c.title;
+    $("case-text").textContent = c.intro;
+    $("case-level").textContent = stars(c.level) + " " + LEVELS[c.level];
+    $("hint-text").textContent = c.hint || "";
+
+    buildBoard();
+    restart();
+
+    window.scrollTo({ top: 0 });
+  }
+
+  function closeCase() {
+    caseScreen.hidden = true;
+    selectScreen.hidden = false;
+    heroEl.hidden = false;
+    renderFolders();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- Доска ---------- */
+  function buildBoard() {
+    board.querySelectorAll(".clue").forEach((n) => n.remove());
+    cards = {};
+    const n = cur.evidence.length;
+    const cols = 4;
+    const rows = Math.ceil(n / cols);
+    const jitter = [0, 0.02, -0.02, 0.01];
+    const rots = [-2, 1.5, -1, 2];
+
+    cur.evidence.forEach((item, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      pos[item.id] = {
+        x: Math.min(1, Math.max(0, col / (cols - 1) + jitter[(i + row) % 4])),
+        y: rows > 1 ? (row / (rows - 1)) * 0.92 + (col % 2 ? 0.03 : 0) : 0.2,
+      };
+
+      const card = document.createElement("article");
+      card.className = "clue is-hidden";
+      card.dataset.id = item.id;
+      card.style.setProperty("--rot", rots[(i + row) % 4] + "deg");
+      card.innerHTML =
+        '<button class="pin" type="button" aria-label="Выбрать улику: ' +
+        esc(item.title) +
+        '"></button>' +
+        '<span class="clue__n">Улика ' +
+        String(i + 1).padStart(2, "0") +
+        "</span>" +
+        '<h3 class="clue__title">' +
+        esc(item.title) +
+        "</h3>" +
+        '<p class="clue__text">' +
+        esc(item.text) +
+        "</p>";
+      board.appendChild(card);
+      cards[item.id] = card;
+
+      card
+        .querySelector(".pin")
+        .addEventListener("click", () => onPin(item.id));
+      enableDrag(card, item.id);
+    });
+
+    board.style.setProperty("--board-h", Math.max(560, rows * 200 + 80) + "px");
+  }
+
+  function layout() {
+    if ($("panel-board").hidden) return;
+    const free = canDrag();
+    board.classList.toggle("is-free", free);
+
+    cur.evidence.forEach((item) => {
       const card = cards[item.id];
-      if (drag) {
-        const bw = board.clientWidth - card.offsetWidth;
-        const bh = board.clientHeight - card.offsetHeight;
+      if (free) {
+        const bw = board.clientWidth - CARD_W;
+        const bh = board.clientHeight - CARD_H;
         card.style.left = Math.max(0, pos[item.id].x * bw) + "px";
-        card.style.top = Math.max(0, pos[item.id].y * bh) + "px";
+        card.style.top = 18 + Math.max(0, pos[item.id].y * (bh - 18)) + "px";
       } else {
         card.style.left = "";
         card.style.top = "";
@@ -233,7 +216,6 @@
     draw();
   }
 
-  /* ---------- Перетаскивание ---------- */
   function enableDrag(card, id) {
     let drag = null;
 
@@ -249,13 +231,16 @@
     card.addEventListener("pointermove", (e) => {
       if (!drag) return;
       const b = board.getBoundingClientRect();
-      const maxX = board.clientWidth - card.offsetWidth;
-      const maxY = board.clientHeight - card.offsetHeight;
+      const maxX = board.clientWidth - CARD_W;
+      const maxY = board.clientHeight - CARD_H;
       const x = Math.min(Math.max(e.clientX - b.left - drag.dx, 0), maxX);
-      const y = Math.min(Math.max(e.clientY - b.top - drag.dy, 0), maxY);
+      const y = Math.min(Math.max(e.clientY - b.top - drag.dy, 14), maxY);
       card.style.left = x + "px";
       card.style.top = y + "px";
-      pos[id] = { x: maxX ? x / maxX : 0, y: maxY ? y / maxY : 0 };
+      pos[id] = {
+        x: maxX ? x / maxX : 0,
+        y: maxY > 18 ? (y - 18) / (maxY - 18) : 0,
+      };
       draw();
     });
 
@@ -286,9 +271,6 @@
       const p1 = pinCenter(line.a);
       const p2 = pinCenter(line.b);
       const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-      const mx = (p1.x + p2.x) / 2;
-      const my = (p1.y + p2.y) / 2 + 14 + dist * 0.07;
-
       const path = document.createElementNS(
         "http://www.w3.org/2000/svg",
         "path",
@@ -300,9 +282,9 @@
           " " +
           p1.y +
           " Q" +
-          mx +
+          (p1.x + p2.x) / 2 +
           " " +
-          my +
+          ((p1.y + p2.y) / 2 + 14 + dist * 0.07) +
           " " +
           p2.x +
           " " +
@@ -313,28 +295,121 @@
     });
   }
 
-  /* ---------- Выбор булавок ---------- */
+  /* ---------- Осмотр места ---------- */
+  function buildScene() {
+    const sc = cur.scene;
+    sceneEl.classList.remove("is-missing");
+    sceneEl.innerHTML =
+      '<img class="scene__img" alt="Место происшествия" src="' +
+      sc.image +
+      '" />';
+    sceneEl
+      .querySelector("img")
+      .addEventListener("error", () => sceneEl.classList.add("is-missing"));
+
+    sc.spots.forEach((spot, i) => {
+      const [x, y, w, h] = spot.rect;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "spot";
+      b.dataset.i = i;
+      b.setAttribute("aria-label", "Область на фото");
+      b.style.left = (x / 800) * 100 + "%";
+      b.style.top = (y / 500) * 100 + "%";
+      b.style.width = (w / 800) * 100 + "%";
+      b.style.height = (h / 500) * 100 + "%";
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        onSpot(i, b);
+      });
+      sceneEl.appendChild(b);
+    });
+  }
+
+  sceneEl.addEventListener("click", (e) => {
+    if (finished || e.target.closest(".spot")) return;
+    const r = sceneEl.getBoundingClientRect();
+    const ping = document.createElement("span");
+    ping.className = "ping";
+    ping.style.left = e.clientX - r.left + "px";
+    ping.style.top = e.clientY - r.top + "px";
+    sceneEl.appendChild(ping);
+    setTimeout(() => ping.remove(), 700);
+    sceneMisses++;
+    say("Здесь ничего важного.");
+    updateStats();
+  });
+
+  function onSpot(i, el) {
+    if (finished || spotsFound.has(i)) return;
+    spotsFound.add(i);
+    el.classList.add("is-found");
+    const item = cur.evidence.find((x) => x.id === cur.scene.spots[i].ev);
+    reveal(item.id);
+    say("Найдена улика: " + item.title + ". Она добавлена на доску.");
+    updateStats();
+  }
+
+  $("scene-hint").addEventListener("click", () => {
+    if (finished || !cur) return;
+    const left = cur.scene.spots
+      .map((_, i) => i)
+      .filter((i) => !spotsFound.has(i));
+    if (!left.length) return say("Все детали уже найдены.");
+    const i = left[Math.floor(Math.random() * left.length)];
+    const el = sceneEl.querySelector('.spot[data-i="' + i + '"]');
+    el.classList.add("is-pulse");
+    setTimeout(() => el.classList.remove("is-pulse"), 2200);
+    hints++;
+    updateStats();
+  });
+
+  /* ---------- Улики ---------- */
+  function reveal(id) {
+    const card = cards[id];
+    if (!card || !card.classList.contains("is-hidden")) return;
+    card.classList.remove("is-hidden");
+    card.classList.add("is-new");
+    setTimeout(() => card.classList.remove("is-new"), 900);
+    tabCount.textContent = visibleCount();
+    layout();
+  }
+
+  const visibleCount = () =>
+    Object.values(cards).filter((c) => !c.classList.contains("is-hidden"))
+      .length;
+
+  /* ---------- Вкладки ---------- */
+  function showTab(name) {
+    const isBoard = name === "board";
+    $("panel-scene").hidden = isBoard;
+    $("panel-board").hidden = !isBoard;
+    $("tab-scene").classList.toggle("is-active", !isBoard);
+    $("tab-board").classList.toggle("is-active", isBoard);
+    if (isBoard) requestAnimationFrame(layout);
+  }
+
+  document
+    .querySelectorAll(".tab")
+    .forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+  /* ---------- Булавки и связи ---------- */
   function mark(id, on) {
     cards[id].classList.toggle("is-selected", on);
   }
 
   function onPin(id) {
     if (finished) return;
-
     if (!selected) {
       selected = id;
       mark(id, true);
-      say("Выберите вторую улику.");
-      return;
+      return say("Выберите вторую улику.");
     }
-
     if (selected === id) {
       mark(id, false);
       selected = null;
-      say("");
-      return;
+      return say("");
     }
-
     const a = selected;
     mark(a, false);
     selected = null;
@@ -342,14 +417,11 @@
   }
 
   function tryLink(a, b) {
-    const link = links.find(
+    const link = cur.links.find(
       (l) => (l.a === a && l.b === b) || (l.a === b && l.b === a),
     );
 
-    if (link && found.has(link.id)) {
-      say("Эта связь уже есть на доске.");
-      return;
-    }
+    if (link && found.has(link.id)) return say("Эта связь уже есть на доске.");
 
     if (link) {
       found.add(link.id);
@@ -366,30 +438,36 @@
         draw();
       }, 900);
     }
-
     draw();
     updateStats();
   }
 
-  /* ---------- Выводы и подозреваемые ---------- */
   function applyLink(link) {
-    if (link.effect === "clear") state[link.suspect].cleared = true;
-    else state[link.suspect].marks++;
+    link.effects.forEach((f) => {
+      if (f.e === "clear") state[f.s].cleared = true;
+      else state[f.s].marks++;
+    });
 
     const empty = notesEl.querySelector(".notes__empty");
     if (empty) empty.remove();
 
     const li = document.createElement("li");
-    li.className = "notes__item notes__item--" + link.effect;
+    const blame = link.effects.some((f) => f.e === "blame");
+    li.className = "notes__item notes__item--" + (blame ? "blame" : "clear");
     li.textContent = link.text;
     notesEl.appendChild(li);
 
+    if (link.unlocks) {
+      reveal(link.unlocks);
+      const it = cur.evidence.find((x) => x.id === link.unlocks);
+      li.textContent += " Открыта новая улика: «" + it.title + "».";
+    }
     renderSuspects();
   }
 
   function renderSuspects() {
     suspectsEl.innerHTML = "";
-    suspects.forEach((s) => {
+    cur.suspects.forEach((s) => {
       const st = state[s.id];
       let badge = "Алиби не проверено";
       let cls = "";
@@ -400,17 +478,16 @@
         badge = "Под подозрением ×" + st.marks;
         cls = " is-hot";
       }
-
       const li = document.createElement("li");
       li.className = "suspect" + cls;
       li.innerHTML =
         '<p class="suspect__name">' +
-        s.name +
+        esc(s.name) +
         " <small>" +
-        s.role +
+        esc(s.role) +
         "</small></p>" +
         '<p class="suspect__said">' +
-        s.said +
+        esc(s.said) +
         "</p>" +
         '<span class="suspect__badge">' +
         badge +
@@ -420,19 +497,31 @@
   }
 
   function updateStats() {
-    statFound.textContent = found.size;
-    statMiss.textContent = misses;
-    const ready = found.size >= MIN_LINKS && !finished;
+    const total = cur.scene.spots.length;
+    statsEl.innerHTML =
+      "Деталей <b>" +
+      spotsFound.size +
+      "</b>/" +
+      total +
+      " · Связей <b>" +
+      found.size +
+      "</b>/" +
+      cur.links.length +
+      " · Ошибок <b>" +
+      (misses + sceneMisses) +
+      "</b>";
+
+    const ready = found.size >= cur.minLinks && !finished;
     accuseBtn.disabled = !ready;
     accuseHint.textContent = ready
       ? "Можно предъявить обвинение."
-      : "Нужно найти хотя бы " + MIN_LINKS + " связи.";
+      : "Нужно найти хотя бы " + cur.minLinks + " связи.";
   }
 
   function say(text) {
     toastEl.textContent = text;
     clearTimeout(toastTimer);
-    if (text) toastTimer = setTimeout(() => (toastEl.textContent = ""), 2500);
+    if (text) toastTimer = setTimeout(() => (toastEl.textContent = ""), 2800);
   }
 
   /* ---------- Обвинение ---------- */
@@ -442,20 +531,20 @@
       '<h2 class="verdict__title">Кто виновен?</h2>' +
       '<p class="verdict__text">Выбирайте внимательно: право на ошибку у вас одно.</p>' +
       '<div class="verdict__list">' +
-      suspects
+      cur.suspects
         .map(
           (s) =>
             '<button class="verdict__pick" type="button" data-id="' +
             s.id +
             '">' +
-            s.name +
+            esc(s.name) +
             "<small>" +
-            s.role +
+            esc(s.role) +
             "</small></button>",
         )
         .join("") +
       "</div>" +
-      '<button class="verdict__close" type="button" data-close>Вернуться к доске</button>';
+      '<button class="verdict__close" type="button" data-close>Вернуться к делу</button>';
     dialog.showModal();
   });
 
@@ -467,64 +556,114 @@
       dialog.close();
       restart();
     }
+    if (e.target.closest("[data-folders]")) {
+      dialog.close();
+      closeCase();
+    }
   });
+
+  function rank(score) {
+    if (score <= 2) return { n: 3, name: "Консультант CBI" };
+    if (score <= 6) return { n: 2, name: "Агент" };
+    return { n: 1, name: "Стажёр" };
+  }
 
   function accuse(id) {
     finished = true;
     updateStats();
-    const name = suspects.find((s) => s.id === id).name;
+    const name = cur.suspects.find((s) => s.id === id).name;
+    const buttons =
+      '<div class="verdict__actions"><button class="button button--red" type="button" data-restart>Сыграть ещё раз</button>' +
+      '<button class="button" type="button" data-folders>К папкам</button></div>';
 
-    if (id === culprit) {
+    if (id === cur.culprit) {
+      const score = misses + sceneMisses + hints;
+      const r = rank(score);
+      const p = loadProgress();
+      p[cur.id] = Math.max(p[cur.id] || 0, r.n);
+      saveProgress(p);
+
       dialogBox.innerHTML =
         '<p class="label">Дело закрыто</p>' +
         '<h2 class="verdict__title verdict__title--win">Вы раскрыли дело!</h2>' +
-        '<p class="verdict__text"><b>' +
-        name +
-        "</b> — убийца. Администратор растратил выручку. " +
-        "Когда директор потребовал книгу, Громов взял ключ от кабинета, пришёл на встречу в 22:00 " +
-        "и в 22:10 убил Ланского. Запонка под столом выдала его.</p>" +
-        '<p class="verdict__text">Найдено связей: <b>' +
-        found.size +
-        "</b> из " +
-        links.length +
-        ", ошибок: <b>" +
-        misses +
+        '<p class="verdict__text">' +
+        esc(cur.solution) +
+        "</p>" +
+        '<p class="verdict__rank">' +
+        "★".repeat(r.n) +
+        "☆".repeat(3 - r.n) +
+        " " +
+        r.name +
+        "</p>" +
+        '<p class="verdict__text">Ошибок: <b>' +
+        (misses + sceneMisses) +
+        "</b>, подсказок: <b>" +
+        hints +
         "</b>.</p>" +
-        '<button class="button button--red" type="button" data-restart>Сыграть ещё раз</button>';
+        buttons;
     } else {
       dialogBox.innerHTML =
         '<p class="label">Дело провалено</p>' +
         '<h2 class="verdict__title verdict__title--lose">Это не тот человек</h2>' +
         '<p class="verdict__text">Вы обвинили: <b>' +
-        name +
-        "</b>. Улики говорят о другом, " +
-        "и настоящий убийца ушёл от ответственности. Попробуйте снова: " +
-        "обратите внимание на тех, кому нечем подтвердить своё алиби.</p>" +
-        '<button class="button button--red" type="button" data-restart>Начать заново</button>';
+        esc(name) +
+        "</b>. Улики говорят о другом, и настоящий виновный ушёл от ответственности. Попробуйте снова: проверьте алиби каждого.</p>" +
+        buttons;
     }
   }
 
-  /* ---------- Старт и перезапуск ---------- */
+  /* ---------- Запуск и перезапуск ---------- */
   function restart() {
     selected = null;
     found = new Set();
+    spotsFound = new Set();
     lines = [];
     misses = 0;
+    sceneMisses = 0;
+    hints = 0;
     finished = false;
-    suspects.forEach((s) => (state[s.id] = { cleared: false, marks: 0 }));
-    evidence.forEach((item) => mark(item.id, false));
+    cur.suspects.forEach((s) => (state[s.id] = { cleared: false, marks: 0 }));
+
+    cur.evidence.forEach((item) => {
+      const card = cards[item.id];
+      card.classList.add("is-hidden");
+      card.classList.remove("is-selected");
+      if (item.source === "file") card.classList.remove("is-hidden");
+      card.style.left = "";
+      card.style.top = "";
+    });
+    buildBoard_resetPos();
 
     notesEl.innerHTML =
       '<li class="notes__empty">Пока ничего не выяснено.</li>';
-    resetPositions();
+    tabCount.textContent = visibleCount();
+    buildScene();
     renderSuspects();
     updateStats();
     say("");
-    layout();
+    showTab("scene");
   }
 
-  window.addEventListener("resize", layout);
-  window.matchMedia("(min-width: 861px)").addEventListener("change", layout);
+  // возвращает карточки на исходные места
+  function buildBoard_resetPos() {
+    const cols = 4;
+    const rows = Math.ceil(cur.evidence.length / cols);
+    const jitter = [0, 0.02, -0.02, 0.01];
+    cur.evidence.forEach((item, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      pos[item.id] = {
+        x: Math.min(1, Math.max(0, col / (cols - 1) + jitter[(i + row) % 4])),
+        y: rows > 1 ? (row / (rows - 1)) * 0.92 + (col % 2 ? 0.03 : 0) : 0.2,
+      };
+    });
+  }
 
-  restart();
+  $("back").addEventListener("click", closeCase);
+  window.addEventListener("resize", () => cur && layout());
+  window
+    .matchMedia("(min-width: 861px)")
+    .addEventListener("change", () => cur && layout());
+
+  renderFolders();
 })();

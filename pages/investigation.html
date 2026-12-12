@@ -19,104 +19,141 @@
             <a href="../index.html">Главная</a><span>/</span
             ><span>Расследование</span>
           </nav>
-          <p class="label">Оригинальное дело</p>
-          <h1 class="page-hero__title">Ночь в <em>театре</em></h1>
+          <p class="label">Архив дел</p>
+          <h1 class="page-hero__title">Выберите <em>дело</em></h1>
           <p class="page-hero__lead">
-            Соедините улики красными нитями, проверьте алиби и назовите
-            виновного. Дело придумано специально для сайта и не связано с
-            сюжетом сериала.
+            Осмотрите место преступления, найдите улики, соедините их красными
+            нитями и назовите виновного. Дела идут от лёгких к самому сложному.
           </p>
         </div>
       </section>
 
-      <!-- Вводная -->
-      <section class="section brief-section">
-        <div class="container brief">
-          <article class="brief__case">
-            <p class="label">Дело №&nbsp;13</p>
-            <h2 class="brief__title">Директор не вышел на поклон</h2>
-            <p>
-              Виктор Ланской, директор театра, найден мёртвым в своём кабинете.
-              Время смерти 22:10. В здании были четыре человека, и у каждого
-              есть своя версия вечера. Ваша задача — понять, кто лжёт.
-            </p>
-          </article>
-
-          <ol class="brief__steps">
+      <!-- Экран выбора дела -->
+      <section class="section select" id="screen-select">
+        <div class="container">
+          <ol class="steps">
             <li>
               <span>01</span>
-              <p>Двигайте карточки улик, как вам удобно.</p>
+              <p>Выберите папку с делом.</p>
             </li>
             <li>
               <span>02</span>
-              <p>
-                Нажмите булавку на одной улике, затем на другой: если они
-                связаны, нить останется.
-              </p>
+              <p>Найдите детали на фото места преступления.</p>
             </li>
             <li>
               <span>03</span>
-              <p>
-                Выводы снимают подозрения или добавляют их. Когда будете готовы,
-                предъявите обвинение.
-              </p>
+              <p>Свяжите улики нитями и проверьте алиби.</p>
+            </li>
+            <li>
+              <span>04</span>
+              <p>Предъявите обвинение. Ошибиться можно только раз.</p>
             </li>
           </ol>
+
+          <div class="shelf" id="folders"></div>
         </div>
       </section>
 
-      <!-- Игра -->
-      <section class="section section--alt game-section">
-        <div class="container game">
-          <div class="game__main">
-            <div class="game__bar">
-              <p class="label">Доска улик</p>
-              <p class="game__stats">
-                Связей: <b id="stat-found">0</b>/<span id="stat-total">6</span>
-                · Ошибок: <b id="stat-miss">0</b>
-              </p>
-            </div>
-
-            <div class="board" id="board" aria-label="Доска улик">
-              <svg class="board__threads" id="threads" aria-hidden="true"></svg>
-            </div>
-
-            <p class="toast" id="toast" role="status" aria-live="polite"></p>
-
-            <details class="hint">
-              <summary>Подсказка</summary>
-              <p>
-                Начните со времени. Что показывают часы и кто в этот момент был
-                где-то ещё? Потом разберитесь, кто получил записку.
-              </p>
-            </details>
+      <!-- Экран дела -->
+      <section
+        class="section section--alt game-section"
+        id="screen-case"
+        hidden
+      >
+        <div class="container">
+          <div class="case-top">
+            <button class="back" id="back" type="button">← К папкам</button>
+            <p class="case-top__level" id="case-level"></p>
           </div>
 
-          <aside class="game__side">
-            <div class="panel">
-              <h2 class="panel__title">Подозреваемые</h2>
-              <ul class="suspects" id="suspects"></ul>
+          <div class="case-intro">
+            <p class="label" id="case-num"></p>
+            <h2 class="case-intro__title" id="case-title"></h2>
+            <p id="case-text"></p>
+          </div>
+
+          <div class="game">
+            <div class="game__main">
+              <div class="tabs" role="tablist">
+                <button
+                  class="tab is-active"
+                  id="tab-scene"
+                  role="tab"
+                  type="button"
+                  data-tab="scene"
+                >
+                  Осмотр места
+                </button>
+                <button
+                  class="tab"
+                  id="tab-board"
+                  role="tab"
+                  type="button"
+                  data-tab="board"
+                >
+                  Доска улик <b id="tab-count">0</b>
+                </button>
+                <p class="game__stats" id="stats"></p>
+              </div>
+
+              <!-- Осмотр -->
+              <div id="panel-scene">
+                <div class="scene" id="scene"></div>
+                <div class="scene__bar">
+                  <p class="scene__tip">
+                    Нажимайте на детали, которые кажутся важными.
+                  </p>
+                  <button class="button" id="scene-hint" type="button">
+                    Подсветить деталь
+                  </button>
+                </div>
+              </div>
+
+              <!-- Доска -->
+              <div id="panel-board" hidden>
+                <div class="board" id="board" aria-label="Доска улик">
+                  <svg
+                    class="board__threads"
+                    id="threads"
+                    aria-hidden="true"
+                  ></svg>
+                </div>
+                <p class="board__tip">
+                  Нажмите булавку на одной улике, затем на другой. Карточки
+                  можно двигать.
+                </p>
+              </div>
+
+              <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+              <details class="hint">
+                <summary>Подсказка к делу</summary>
+                <p id="hint-text"></p>
+              </details>
             </div>
 
-            <div class="panel">
-              <h2 class="panel__title">Выводы</h2>
-              <ol class="notes" id="notes">
-                <li class="notes__empty">Пока ничего не выяснено.</li>
-              </ol>
-            </div>
+            <aside class="game__side">
+              <div class="panel">
+                <h2 class="panel__title">Подозреваемые</h2>
+                <ul class="suspects" id="suspects"></ul>
+              </div>
 
-            <button
-              class="button button--red accuse"
-              id="accuse"
-              type="button"
-              disabled
-            >
-              Предъявить обвинение
-            </button>
-            <p class="accuse__hint" id="accuse-hint">
-              Нужно найти хотя бы 3 связи.
-            </p>
-          </aside>
+              <div class="panel">
+                <h2 class="panel__title">Выводы</h2>
+                <ol class="notes" id="notes"></ol>
+              </div>
+
+              <button
+                class="button button--red accuse"
+                id="accuse"
+                type="button"
+                disabled
+              >
+                Предъявить обвинение
+              </button>
+              <p class="accuse__hint" id="accuse-hint"></p>
+            </aside>
+          </div>
         </div>
       </section>
     </main>
@@ -129,6 +166,7 @@
     <footer class="footer"></footer>
 
     <script src="../js/main.js"></script>
+    <script src="../js/cases.js"></script>
     <script src="../js/investigation.js"></script>
   </body>
 </html>
