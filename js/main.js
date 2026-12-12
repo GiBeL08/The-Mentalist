@@ -102,15 +102,10 @@ const generateFooter = () => {
 
 if (footer) generateFooter();
 
-// ---------- Мобильное меню (гамбургер) ----------
-// Вставить в КОНЕЦ js/main.js. Ничего в вашем коде менять не нужно:
-// кнопка создаётся сама рядом с навигацией.
-
 const headerInner = header.querySelector(".header__inner");
 const mainNav = header.querySelector(".nav");
 
 if (headerInner && mainNav) {
-  // кнопка-гамбургер
   const burger = document.createElement("button");
   burger.className = "burger";
   burger.type = "button";
@@ -131,7 +126,6 @@ if (headerInner && mainNav) {
     setMenu(!header.classList.contains("is-open")),
   );
 
-  // закрываем меню: по ссылке, по Escape, по клику вне шапки, при расширении окна
   mainNav.addEventListener("click", (e) => {
     if (e.target.closest("a")) setMenu(false);
   });
@@ -145,7 +139,6 @@ if (headerInner && mainNav) {
     if (e.matches) setMenu(false);
   });
 
-  // подсвечиваем текущую страницу
   const here = window.location.pathname.split("/").pop();
   mainNav.querySelectorAll("a").forEach((a) => {
     if (a.getAttribute("href").split("/").pop() === here)

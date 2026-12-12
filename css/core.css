@@ -1,7 +1,3 @@
-/* =====================================================================
-   Менталист: общий стиль «Дело на бумаге»
-   светлая бумага · красные мазки · штампы · ч/б фото · подписи от руки
-   ===================================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap");
 
 :root {
@@ -18,7 +14,6 @@
   --tape: #e2c470;
   --line: rgba(24, 20, 17, 0.25);
 
-  /* шрифты */
   --display: "Oswald", "Arial Narrow", Impact, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --hand: "Caveat", "Segoe Script", cursive;
@@ -26,7 +21,6 @@
 
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 16px 28px -8px rgba(45, 28, 10, 0.4);
 
-  /* рваные края (clip-path) */
   --torn: polygon(
     0% 4px,
     2.94% 10px,
@@ -139,16 +133,12 @@
     0% 100%
   );
 
-  /* текстура бумаги */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 1.1 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  /* красный мазок краски */
   --splash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 700'%3E%3Cdefs%3E%3Cfilter id='r' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.016 .02' numOctaves='4' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='90' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cfilter id='s' x='-30%25' y='-10%25' width='160%25' height='130%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='2' seed='4' result='m'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='m' scale='10' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23r)' fill='%23a80f18'%3E%3Cpath d='M110 150 L540 95 L620 310 L570 520 L250 585 L100 430Z'/%3E%3Cellipse cx='350' cy='340' rx='240' ry='210'/%3E%3C/g%3E%3Cg filter='url(%23r)' fill='%237a0a10' opacity='.4'%3E%3Cellipse cx='410' cy='410' rx='170' ry='140'/%3E%3C/g%3E%3Cg filter='url(%23s)' fill='%23a80f18'%3E%3Crect x='215' y='520' width='15' height='130' rx='7.5'/%3E%3Crect x='300' y='555' width='12' height='95' rx='6'/%3E%3Crect x='420' y='540' width='16' height='150' rx='8'/%3E%3Crect x='500' y='500' width='11' height='80' rx='5.5'/%3E%3Ccircle cx='645' cy='450' r='9'/%3E%3Ccircle cx='80' cy='330' r='7'/%3E%3Ccircle cx='665' cy='210' r='6'/%3E%3Ccircle cx='55' cy='220' r='5'/%3E%3C/g%3E%3Cg stroke='%23e6dece' stroke-opacity='.16' stroke-width='3' fill='none'%3E%3Cpath d='M150 210 L520 170'/%3E%3Cpath d='M140 280 L560 250'/%3E%3Cpath d='M170 450 L520 470'/%3E%3C/g%3E%3C/svg%3E");
 
-  /* красная линия-маркер под заголовками */
   --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16'%3E%3Cfilter id='r' x='-10%25' y='-50%25' width='120%25' height='200%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .4' numOctaves='2' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='7'/%3E%3C/filter%3E%3Cpath d='M4 9 C50 4 110 12 216 6' stroke='%23b3121b' stroke-width='8' stroke-linecap='round' fill='none' filter='url(%23r)'/%3E%3C/svg%3E");
 
-  /* растр для «фотографий» */
   --dots: radial-gradient(
       circle,
       rgba(24, 20, 17, 0.3) 1.1px,
@@ -156,11 +146,9 @@
     )
     0 0 / 7px 7px;
 
-  /* «изношенный» штамп */
   --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Сброс ---------- */
 *,
 *::before,
 *::after {
@@ -229,7 +217,6 @@
   }
 }
 
-/* ---------- Общие компоненты ---------- */
 .container {
   width: min(1140px, 100% - 40px);
   margin-inline: auto;
@@ -244,7 +231,6 @@
   border-block: 1px solid var(--ink);
 }
 
-/* подпись на скотче */
 .label {
   display: inline-block;
   width: fit-content;
@@ -271,7 +257,6 @@
   );
 }
 
-/* заголовок секции с красным мазком */
 .title {
   font-size: clamp(40px, 6vw, 72px);
   margin-bottom: 48px;
@@ -285,7 +270,6 @@
   background: var(--stroke) left center / 100% 100% no-repeat;
 }
 
-/* кнопки-наклейки */
 .button {
   display: inline-block;
   padding: 13px 28px;
@@ -320,7 +304,6 @@
   transform: translate(-3px, -3px);
 }
 
-/* ---------- Header (его создаёт js/main.js) ---------- */
 .header {
   position: sticky;
   top: 0;
@@ -372,7 +355,6 @@
   color: var(--red-dark);
 }
 
-/* ---------- Мобильное меню ---------- */
 .burger {
   display: none;
   flex-direction: column;
@@ -427,7 +409,6 @@
     display: flex;
   }
 
-  /* навигация превращается в выпадающую панель */
   .nav {
     position: absolute;
     top: 100%;
@@ -470,7 +451,6 @@
   }
 }
 
-/* ---------- Footer (его создаёт js/main.js) ---------- */
 .footer {
   position: relative;
   margin-top: 30px;
@@ -487,7 +467,7 @@
   color: #cbc1ae;
   font-size: 14px;
   clip-path: var(--torn-top);
-  overflow: hidden; /* водяной знак не должен увеличивать высоту страницы */
+  overflow: hidden;
 }
 .footer a {
   transition: color 0.25s;
@@ -676,5 +656,12 @@
   .footer__bottom-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer__col {
+    display: none;
+  }
+  .footer__case {
+    display: none;
   }
 }

@@ -1,9 +1,3 @@
-/* =========================================================
-   Страница «Детали» — стиль «Дело на бумаге»
-   Подключается после core.css
-   ========================================================= */
-
-/* ---------- Заголовок страницы ---------- */
 .page-hero {
   position: relative;
   padding: 56px 0;
@@ -132,7 +126,6 @@
   color: var(--muted);
 }
 
-/* ---------- Паспорт ---------- */
 .file {
   position: relative;
   max-width: 620px;
@@ -204,7 +197,6 @@
   text-align: right;
 }
 
-/* приёмы */
 .tricks {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -247,7 +239,6 @@
   color: var(--muted);
 }
 
-/* ---------- Факты ---------- */
 .facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -326,7 +317,6 @@
   color: var(--muted);
 }
 
-/* ---------- Красный след ---------- */
 .trail {
   position: relative;
   padding: 64px 48px 56px;
@@ -373,7 +363,6 @@
   opacity: 0.92;
 }
 
-/* ---------- Адаптив ---------- */
 @media (max-width: 1000px) {
   .tricks {
     grid-template-columns: 1fr;
@@ -435,12 +424,6 @@
   }
 }
 
-/* =========================================================
-   Слайдер с вкладками
-   Переключение через display: none / block
-   ========================================================= */
-
-/* Вкладки */
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -481,7 +464,6 @@
   background: var(--tape);
 }
 
-/* Активная вкладка — класс из JavaScript */
 .tabs__btn.is-active {
   color: #fff;
   background: var(--ink);
@@ -493,7 +475,6 @@
   color: var(--tape);
 }
 
-/* Окно слайдера */
 .slider__viewport {
   overflow: hidden;
 }
@@ -503,18 +484,15 @@
   min-height: 0;
 }
 
-/* Все панели скрыты */
 .slider__panel {
   display: none;
   padding: 36px 14px 40px;
 }
 
-/* Показываем только активную панель */
 .slider__panel.is-active {
   display: block;
 }
 
-/* Стрелки и счётчик */
 .slider__nav {
   display: flex;
   align-items: center;

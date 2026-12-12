@@ -1,9 +1,3 @@
-/* =========================================================
-   Игра «Расследование»: выбор дела, осмотр места, доска улик.
-   Данные дел лежат в js/cases.js.
-   Весь код в одной функции, чтобы не конфликтовать с
-   переменными из main.js (header, footer, links).
-   ========================================================= */
 (function () {
   "use strict";
 
@@ -33,7 +27,6 @@
   const dialog = $("verdict");
   const dialogBox = $("verdict-box");
 
-  /* ---------- Прогресс (сохраняется в браузере) ---------- */
   function loadProgress() {
     try {
       return JSON.parse(localStorage.getItem(STORE)) || {};
@@ -49,7 +42,6 @@
     }
   }
 
-  /* ---------- Состояние текущего дела ---------- */
   let cur = null;
   let selected = null;
   let found = new Set(); // найденные связи
@@ -73,7 +65,6 @@
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
     );
 
-  /* ---------- Папки ---------- */
   function renderFolders() {
     const progress = loadProgress();
     foldersEl.innerHTML = "";
@@ -121,7 +112,6 @@
     });
   }
 
-  /* ---------- Открытие дела ---------- */
   function openCase(c) {
     cur = c;
     selectScreen.hidden = true;
@@ -149,7 +139,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ---------- Доска ---------- */
   function buildBoard() {
     board.querySelectorAll(".clue").forEach((n) => n.remove());
     cards = {};
@@ -252,7 +241,6 @@
     card.addEventListener("pointercancel", stop);
   }
 
-  /* ---------- Нити ---------- */
   function pinCenter(id) {
     const pin = cards[id].querySelector(".pin").getBoundingClientRect();
     const b = board.getBoundingClientRect();
@@ -295,7 +283,6 @@
     });
   }
 
-  /* ---------- Осмотр места ---------- */
   function buildScene() {
     const sc = cur.scene;
     sceneEl.classList.remove("is-missing");
@@ -364,7 +351,6 @@
     updateStats();
   });
 
-  /* ---------- Улики ---------- */
   function reveal(id) {
     const card = cards[id];
     if (!card || !card.classList.contains("is-hidden")) return;
@@ -379,7 +365,6 @@
     Object.values(cards).filter((c) => !c.classList.contains("is-hidden"))
       .length;
 
-  /* ---------- Вкладки ---------- */
   function showTab(name) {
     const isBoard = name === "board";
     $("panel-scene").hidden = isBoard;
@@ -393,7 +378,6 @@
     .querySelectorAll(".tab")
     .forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
 
-  /* ---------- Булавки и связи ---------- */
   function mark(id, on) {
     cards[id].classList.toggle("is-selected", on);
   }
@@ -524,7 +508,6 @@
     if (text) toastTimer = setTimeout(() => (toastEl.textContent = ""), 2800);
   }
 
-  /* ---------- Обвинение ---------- */
   accuseBtn.addEventListener("click", () => {
     dialogBox.innerHTML =
       '<p class="label">Обвинение</p>' +
@@ -612,7 +595,6 @@
     }
   }
 
-  /* ---------- Запуск и перезапуск ---------- */
   function restart() {
     selected = null;
     found = new Set();
@@ -644,7 +626,6 @@
     showTab("scene");
   }
 
-  // возвращает карточки на исходные места
   function buildBoard_resetPos() {
     const cols = 4;
     const rows = Math.ceil(cur.evidence.length / cols);
