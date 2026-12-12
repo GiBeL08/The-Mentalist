@@ -101,3 +101,54 @@ const generateFooter = () => {
 };
 
 if (footer) generateFooter();
+
+// ---------- Мобильное меню (гамбургер) ----------
+// Вставить в КОНЕЦ js/main.js. Ничего в вашем коде менять не нужно:
+// кнопка создаётся сама рядом с навигацией.
+
+const headerInner = header.querySelector(".header__inner");
+const mainNav = header.querySelector(".nav");
+
+if (headerInner && mainNav) {
+  // кнопка-гамбургер
+  const burger = document.createElement("button");
+  burger.className = "burger";
+  burger.type = "button";
+  burger.setAttribute("aria-label", "Открыть меню");
+  burger.setAttribute("aria-expanded", "false");
+  burger.setAttribute("aria-controls", "main-nav");
+  burger.innerHTML = "<span></span><span></span><span></span>";
+  mainNav.id = "main-nav";
+  headerInner.insertBefore(burger, mainNav);
+
+  const setMenu = (open) => {
+    header.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+  };
+
+  burger.addEventListener("click", () =>
+    setMenu(!header.classList.contains("is-open")),
+  );
+
+  // закрываем меню: по ссылке, по Escape, по клику вне шапки, при расширении окна
+  mainNav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+  });
+  document.addEventListener("click", (e) => {
+    if (!header.contains(e.target)) setMenu(false);
+  });
+  window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
+    if (e.matches) setMenu(false);
+  });
+
+  // подсвечиваем текущую страницу
+  const here = window.location.pathname.split("/").pop();
+  mainNav.querySelectorAll("a").forEach((a) => {
+    if (a.getAttribute("href").split("/").pop() === here)
+      a.setAttribute("aria-current", "page");
+  });
+}
