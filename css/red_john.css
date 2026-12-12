@@ -4,18 +4,6 @@
   overflow: hidden;
 }
 
-.page-hero::after {
-  content: "";
-  position: absolute;
-  top: -60px;
-  right: -140px;
-  width: 620px;
-  height: 500px;
-  background: var(--splash) center / contain no-repeat;
-  opacity: 0.9;
-  pointer-events: none;
-}
-
 .page-hero__inner {
   position: relative;
   z-index: 1;
@@ -31,8 +19,11 @@
   min-width: 0;
 }
 
-.stamp {
-  margin-right: 40px;
+.page-hero__smile {
+  flex: 0 0 auto;
+  width: min(450px, 60vw);
+  height: auto;
+  margin-right: 20px;
 }
 
 .crumbs {
@@ -77,6 +68,7 @@
   color: var(--muted);
 }
 
+/* печать «Дело не закрыто» */
 .stamp {
   display: flex;
   flex-direction: column;
@@ -111,6 +103,7 @@
   letter-spacing: 0.2em;
 }
 
+/* ---------- Заголовок секции ---------- */
 .section-head {
   max-width: 680px;
   margin-bottom: 40px;
@@ -126,6 +119,7 @@
   color: var(--muted);
 }
 
+/* ---------- Досье и вопросы ---------- */
 .case {
   display: grid;
   grid-template-columns: 400px 1fr;
@@ -249,6 +243,7 @@
   text-align: right;
 }
 
+/* закрашенный текст */
 .redact {
   padding: 0 8px;
   color: transparent;
@@ -256,6 +251,7 @@
   user-select: none;
 }
 
+/* вопросы */
 .q-list {
   display: flex;
   flex-direction: column;
@@ -300,6 +296,7 @@
   line-height: 1.45;
 }
 
+/* ---------- Хронология ---------- */
 .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -381,6 +378,7 @@
   color: var(--muted);
 }
 
+/* ---------- Спойлер ---------- */
 .verdict {
   position: relative;
   max-width: 820px;
@@ -453,6 +451,7 @@
   line-height: 1.65;
 }
 
+/* ---------- Адаптив ---------- */
 @media (max-width: 1100px) {
   .steps {
     grid-template-columns: repeat(2, 1fr);
@@ -461,13 +460,6 @@
 }
 
 @media (max-width: 900px) {
-  .page-hero::after {
-    width: 340px;
-    height: 300px;
-    right: -120px;
-    opacity: 0.6;
-  }
-
   .case {
     grid-template-columns: 1fr;
     gap: 48px;
