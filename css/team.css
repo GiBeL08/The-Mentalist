@@ -18,6 +18,98 @@
   position: relative;
   z-index: 1;
 }
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: center;
+  gap: 40px;
+}
+
+/* стопка снимков справа, поверх кляксы */
+.snaps {
+  position: relative;
+  height: 490px;
+}
+.snap {
+  position: absolute;
+  width: 170px;
+  margin: 0;
+  padding: 8px 8px 12px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+}
+.snap::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  background: var(--tape);
+  opacity: 0.92;
+  transform: translateX(-50%) rotate(-3deg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 25%,
+    100% 50%,
+    98% 75%,
+    100% 100%,
+    0 100%,
+    2% 75%,
+    0 50%,
+    2% 25%
+  );
+}
+.snap img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid rgba(24, 20, 17, 0.5);
+  filter: grayscale(1) contrast(1.08);
+  transition: filter 0.4s;
+}
+.snap figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.snap--a {
+  left: 0;
+  top: 10px;
+  z-index: 1;
+  transform: rotate(-7deg);
+}
+.snap--b {
+  right: 0;
+  top: 40px;
+  z-index: 2;
+  transform: rotate(5deg);
+}
+.snap--c {
+  left: 118px;
+  top: 262px;
+  z-index: 3;
+  width: 160px;
+  transform: rotate(-2deg);
+}
+.snap:hover {
+  z-index: 4;
+  transform: rotate(0) translateY(-8px) scale(1.03);
+  box-shadow: 10px 10px 0 var(--red);
+}
+.snap:hover img {
+  filter: none;
+}
 .crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -32,7 +124,7 @@
   color: var(--red);
 }
 .page-hero__title {
-  font-size: clamp(48px, 8vw, 112px);
+  font-size: clamp(48px, 6.6vw, 96px);
   line-height: 0.95;
   margin-bottom: 28px;
 }
@@ -548,6 +640,14 @@
     width: 480px;
     height: 480px;
   }
+  .page-hero__inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .snaps {
+    width: min(400px, 100%);
+    margin-inline: auto;
+  }
   .profile__info {
     padding-left: 26px;
   }
@@ -594,6 +694,24 @@
 @media (max-width: 560px) {
   .page-hero {
     padding: 48px 0 56px;
+  }
+  .snaps {
+    height: 390px;
+  }
+  .snap {
+    width: 128px;
+    padding: 6px 6px 10px;
+  }
+  .snap--a {
+    top: 6px;
+  }
+  .snap--b {
+    top: 28px;
+  }
+  .snap--c {
+    left: 88px;
+    top: 205px;
+    width: 120px;
   }
   .crumbs {
     margin-bottom: 28px;
