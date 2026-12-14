@@ -149,6 +149,33 @@
   --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 
+/* ---------- Курсор «чашка чая» для кликабельных элементов ---------- */
+:root {
+  --cursor-cup:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M21.6%2021.6L27.8%2027.8%22%20stroke%3D%22%23181411%22%20stroke-width%3D%227.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21.6%2021.6L27.8%2027.8%22%20stroke%3D%22%23b3121b%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2024L27%2027%22%20stroke%3D%22%23d62632%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19.6%2019.6L22.4%2022.4%22%20stroke%3D%22%23181411%22%20stroke-width%3D%226.2%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M20%2020L22%2022%22%20stroke%3D%22%23e2c470%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22butt%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20r%3D%229.2%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%22.08%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20r%3D%229.2%22%20fill%3D%22none%22%20stroke%3D%22%23181411%22%20stroke-width%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20r%3D%227.4%22%20fill%3D%22none%22%20stroke%3D%22%23e2c470%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M7.6%2011.4A5.4%205.4%200%200%201%2011.6%207.3%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.9%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")
+      12 12,
+    pointer;
+}
+a,
+button,
+summary,
+label[for],
+[role="button"],
+.button,
+.burger,
+.tabs__btn,
+.tabs__btn *,
+.slider__arrow,
+.seasons li,
+details > summary,
+details > summary * {
+  cursor: var(--cursor-cup) !important;
+}
+button:disabled,
+.slider__arrow:disabled {
+  cursor: not-allowed !important;
+}
+
 *,
 *::before,
 *::after {
