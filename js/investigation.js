@@ -37,15 +37,13 @@
   function saveProgress(p) {
     try {
       localStorage.setItem(STORE, JSON.stringify(p));
-    } catch (e) {
-      /* браузер не разрешает хранение: играть можно и без него */
-    }
+    } catch (e) {}
   }
 
   let cur = null;
   let selected = null;
-  let found = new Set(); // найденные связи
-  let spotsFound = new Set(); // найденные детали на фото
+  let found = new Set();
+  let spotsFound = new Set();
   let lines = [];
   let misses = 0;
   let sceneMisses = 0;

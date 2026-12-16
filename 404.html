@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — страница не найдена · Менталист</title>
+    <link rel="stylesheet" href="/css/core.css" />
+    <link rel="stylesheet" href="/css/404.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="/">Мента<span>лист</span></a>
+        <a class="button button--red nf-home" href="/">На главную</a>
+      </div>
+    </header>
+
+    <main class="nf nf--a">
+      <div class="container nf__grid">
+        <div>
+          <p class="label">Ошибка 404</p>
+          <h1 class="nf__title">Дело <em>не найдено</em></h1>
+          <p class="nf__lead">
+            Такой страницы нет в архиве CBI. Её могли закрыть, переместить или
+            она просто никогда не существовала. Вернёмся к делам, которые есть.
+          </p>
+          <div class="nf__actions">
+            <a class="button button--red" href="/">На главную</a>
+            <a class="button" href="/pages/team.html">Открыть команду</a>
+          </div>
+        </div>
+
+        <div class="fold" aria-hidden="true">
+          <div class="fold__back"></div>
+          <div class="fold__sheet">
+            <span class="fold__clip"></span>
+            <p class="fold__head">Дело <b>№ 404</b></p>
+            <dl>
+              <div>
+                <dt>Объект</dt>
+                <dd>страница</dd>
+              </div>
+              <div>
+                <dt>Статус</dt>
+                <dd>не найдена</dd>
+              </div>
+              <div>
+                <dt>Адрес</dt>
+                <dd id="nf-path">/</dd>
+              </div>
+              <div>
+                <dt>Свидетели</dt>
+                <dd>0</dd>
+              </div>
+              <div>
+                <dt>Версия</dt>
+                <dd>опечатка в адресе</dd>
+              </div>
+            </dl>
+            <span class="fold__ring"></span>
+            <span class="fold__stamp">Не найдено</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="nf-foot">Менталист · фан-сайт · ошибка 404</footer>
+    <script>
+      var p = document.getElementById("nf-path");
+      if (p)
+        p.textContent =
+          decodeURIComponent(location.pathname).slice(0, 38) || "/";
+    </script>
+  </body>
+</html>
