@@ -792,6 +792,28 @@ body.modal-open {
   outline: none;
   border-bottom-color: var(--red);
 }
+.modal__error {
+  color: var(--red);
+  font: 500 12px/1.4 var(--mono);
+}
+.modal__error:empty {
+  display: none;
+}
+.modal__field input.is-invalid,
+.modal__field textarea.is-invalid {
+  border-bottom-color: var(--red);
+  background: rgba(179, 18, 27, 0.08);
+}
+.modal__status {
+  padding: 10px 14px;
+  background: var(--tape);
+  border: 2px dashed var(--ink);
+  font: 500 13px/1.4 var(--mono);
+}
+.modal__status:empty {
+  display: none;
+}
+
 .modal__actions {
   display: flex;
   flex-wrap: wrap;
