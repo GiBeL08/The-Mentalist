@@ -61,6 +61,7 @@ const generateFooter = () => {
         <li>7 сезонов</li>
         <li>151 серия</li>
       </ul>
+      <button class="button footer__contact" type="button" data-modal-open>Связаться</button>
     </div>
 
     <nav class="footer__col" aria-label="Разделы сайта">
@@ -145,6 +146,72 @@ if (headerInner && mainNav) {
       a.setAttribute("aria-current", "page");
   });
 }
+
+const modalHTML = `
+  <div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__window">
+      <button class="modal__close" type="button" aria-label="Закрыть окно" data-modal-close>×</button>
+
+      <div class="modal__meta">
+        <span class="modal__case">Дело № 0000</span>
+        <span class="modal__stamp">Конфиденциально</span>
+      </div>
+
+      <p class="label">Новое дело</p>
+      <h2 class="modal__title" id="modal-title">Написать в CBI</h2>
+
+      <div class="modal__field">
+        <label for="modal-name">Имя</label>
+        <input id="modal-name" type="text" placeholder="Как к вам обращаться" />
+      </div>
+      <div class="modal__field">
+        <label for="modal-email">Email</label>
+        <input id="modal-email" type="email" placeholder="name@example.com" />
+      </div>
+      <div class="modal__field">
+        <label for="modal-message">Сообщение</label>
+        <textarea id="modal-message" rows="4" placeholder="Опишите, что вы заметили"></textarea>
+      </div>
+
+      <div class="modal__actions">
+        <button class="button button--red" type="button">Отправить</button>
+        <button class="button" type="button" data-modal-close>Отмена</button>
+      </div>
+    </div>
+  </div>
+`;
+
+document.body.insertAdjacentHTML("beforeend", modalHTML);
+
+const modal = document.querySelector("#contact-modal");
+let lastFocused = null;
+
+const openModal = () => {
+  lastFocused = document.activeElement;
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  modal.querySelector(".modal__close").focus();
+};
+
+const closeModal = () => {
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  if (lastFocused) lastFocused.focus();
+};
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-modal-open]")) {
+    openModal();
+  } else if (e.target.closest("[data-modal-close]") || e.target === modal) {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+});
 
 const tabSliderButtons = document.querySelectorAll(".tabs__btn");
 const tabSliderPanel = document.querySelectorAll(".slider__panel");
