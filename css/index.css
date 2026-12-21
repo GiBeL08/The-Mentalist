@@ -563,3 +563,139 @@
     padding: 90px 0 100px;
   }
 }
+
+/* ---------- Команда на телефоне: лента со свайпом ---------- */
+@media (max-width: 560px) {
+  .team {
+    display: flex;
+    gap: 20px;
+    margin: 0 -20px;
+    padding: 22px 20px 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .team::-webkit-scrollbar {
+    display: none;
+  }
+  .card,
+  .card--main {
+    flex: 0 0 76%;
+    display: block;
+    min-height: 0;
+    padding: 22px 18px 20px;
+    scroll-snap-align: center;
+  }
+  .card--main h3 {
+    margin-top: 0;
+    font-size: 30px;
+  }
+  .card--main .card__photo {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .card__photo {
+    aspect-ratio: 1 / 1;
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    font-size: 26px;
+  }
+}
+
+/* ---------- Команда на компьютере: 3 + 2 ---------- */
+@media (min-width: 901px) {
+  .team {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 34px 30px;
+    align-items: start;
+  }
+  .card {
+    grid-column: span 2;
+  }
+  .card--main {
+    grid-row: auto;
+    display: block;
+    padding: 28px 24px 26px;
+  }
+  .card--main .card__photo {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .card--main h3 {
+    margin-top: 0;
+    font-size: 30px;
+  }
+
+  /* нижний ряд: две широкие горизонтальные карточки */
+  .card:nth-child(n + 4) {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    gap: 0 26px;
+    align-items: center;
+    padding: 26px;
+  }
+  .card:nth-child(n + 4) .card__photo {
+    grid-row: 1 / 6;
+    margin: 0;
+  }
+  .card:nth-child(n + 4) h3 {
+    grid-row: 2;
+    margin: 0;
+    font-size: 34px;
+  }
+  .card:nth-child(n + 4) .card__actor {
+    grid-row: 3;
+  }
+  .card:nth-child(n + 4) p:last-child {
+    grid-row: 4;
+    font-size: 15px;
+  }
+}
+
+/* ---------- Семь сезонов на телефоне: плитки 2 в ряд ---------- */
+@media (max-width: 560px) {
+  .seasons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+    border-top: 0;
+  }
+  .seasons li,
+  .seasons li:hover {
+    display: block;
+    padding: 12px 14px 12px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .seasons li:last-child {
+    grid-column: 1 / -1;
+  }
+  .seasons b,
+  .seasons li:hover b {
+    display: block;
+    font-size: 40px;
+    color: var(--red);
+  }
+  .seasons h3 {
+    font-size: 18px;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .seasons p,
+  .seasons li:hover p {
+    display: none;
+  }
+  .seasons span,
+  .seasons li:hover span {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+}
