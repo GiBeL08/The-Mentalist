@@ -665,7 +665,7 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    transition: height 0.25s ease;
+    overscroll-behavior-x: contain;
   }
 
   .slider__viewport::-webkit-scrollbar {
@@ -684,7 +684,13 @@
     flex: 0 0 100%;
     min-width: 0;
     scroll-snap-align: start;
-    scroll-snap-stop: always;
+    contain: layout paint;
+  }
+
+  /* шапка с blur заметно тормозит прокрутку на телефонах */
+  .header {
+    backdrop-filter: none;
+    background: var(--bg);
   }
 
   .slider__arrow {

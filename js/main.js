@@ -382,17 +382,21 @@ const setSliderHeight = () => {
 setSliderHeight();
 
 window.addEventListener("resize", setSliderHeight);
+
 // --- Свайп на мобилке ---
 const sliderViewport = document.querySelector(".slider__viewport");
 const mobileSlider = window.matchMedia("(max-width: 700px)");
 let sliderScrollLock = false;
 let sliderLockTimer;
+let sliderIdleTimer;
+let sliderTicking = false;
 
 const getActiveIndex = () =>
   [...tabSliderPanel].findIndex((panel) =>
     panel.classList.contains("is-active"),
   );
 
+// высоту подгоняем только когда свайп закончился
 const fitSliderViewport = () => {
   if (!mobileSlider.matches) {
     sliderViewport.style.height = "";
@@ -402,10 +406,8 @@ const fitSliderViewport = () => {
   sliderViewport.style.height = `${tabSliderPanel[getActiveIndex()].offsetHeight}px`;
 };
 
-sliderViewport.addEventListener("scroll", () => {
-  if (!mobileSlider.matches || sliderScrollLock) {
-    return;
-  }
+const syncSliderWithScroll = () => {
+  sliderTicking = false;
 
   const index = Math.round(
     sliderViewport.scrollLeft / sliderViewport.clientWidth,
@@ -415,9 +417,26 @@ sliderViewport.addEventListener("scroll", () => {
     hide();
     show(index);
     updateSliderNavigation();
-    fitSliderViewport();
   }
-});
+};
+
+sliderViewport.addEventListener(
+  "scroll",
+  () => {
+    if (!mobileSlider.matches || sliderScrollLock) {
+      return;
+    }
+
+    if (!sliderTicking) {
+      sliderTicking = true;
+      requestAnimationFrame(syncSliderWithScroll);
+    }
+
+    clearTimeout(sliderIdleTimer);
+    sliderIdleTimer = setTimeout(fitSliderViewport, 120);
+  },
+  { passive: true },
+);
 
 tabSliderButtons.forEach((button, index) => {
   button.addEventListener("click", () => {
@@ -429,9 +448,9 @@ tabSliderButtons.forEach((button, index) => {
     clearTimeout(sliderLockTimer);
     sliderLockTimer = setTimeout(() => {
       sliderScrollLock = false;
-    }, 600);
+      fitSliderViewport();
+    }, 500);
 
-    fitSliderViewport();
     sliderViewport.scrollTo({
       left: index * sliderViewport.clientWidth,
       behavior: "smooth",
