@@ -382,3 +382,62 @@ const setSliderHeight = () => {
 setSliderHeight();
 
 window.addEventListener("resize", setSliderHeight);
+// --- Свайп на мобилке ---
+const sliderViewport = document.querySelector(".slider__viewport");
+const mobileSlider = window.matchMedia("(max-width: 700px)");
+let sliderScrollLock = false;
+let sliderLockTimer;
+
+const getActiveIndex = () =>
+  [...tabSliderPanel].findIndex((panel) =>
+    panel.classList.contains("is-active"),
+  );
+
+const fitSliderViewport = () => {
+  if (!mobileSlider.matches) {
+    sliderViewport.style.height = "";
+    return;
+  }
+
+  sliderViewport.style.height = `${tabSliderPanel[getActiveIndex()].offsetHeight}px`;
+};
+
+sliderViewport.addEventListener("scroll", () => {
+  if (!mobileSlider.matches || sliderScrollLock) {
+    return;
+  }
+
+  const index = Math.round(
+    sliderViewport.scrollLeft / sliderViewport.clientWidth,
+  );
+
+  if (index !== getActiveIndex() && tabSliderPanel[index]) {
+    hide();
+    show(index);
+    updateSliderNavigation();
+    fitSliderViewport();
+  }
+});
+
+tabSliderButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    if (!mobileSlider.matches) {
+      return;
+    }
+
+    sliderScrollLock = true;
+    clearTimeout(sliderLockTimer);
+    sliderLockTimer = setTimeout(() => {
+      sliderScrollLock = false;
+    }, 600);
+
+    fitSliderViewport();
+    sliderViewport.scrollTo({
+      left: index * sliderViewport.clientWidth,
+      behavior: "smooth",
+    });
+  });
+});
+
+window.addEventListener("resize", fitSliderViewport);
+fitSliderViewport();

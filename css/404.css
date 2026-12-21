@@ -244,3 +244,20 @@ body {
 .nf {
   flex: 1 0 auto;
 }
+
+/* ---------- Мобильная версия: компактнее ---------- */
+@media (max-width: 560px) {
+  .nf {
+    padding: 28px 0 40px;
+  }
+  .nf__grid {
+    gap: 30px;
+  }
+  .nf__lead {
+    font-size: 16px;
+  }
+  .nf__actions {
+    gap: 12px;
+    margin-top: 22px;
+  }
+}

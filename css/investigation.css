@@ -1014,3 +1014,70 @@
 .case-top {
   padding-top: 8px;
 }
+
+/* ---------- Мобильная версия: компактнее ---------- */
+@media (max-width: 560px) {
+  .page-hero {
+    padding: 30px 0 18px;
+  }
+  .page-hero::after {
+    opacity: 0.4;
+  }
+  .crumbs {
+    margin-bottom: 16px;
+  }
+  .page-hero__title {
+    margin: 12px 0 14px;
+  }
+  .page-hero__lead {
+    font-size: 16px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 34px;
+  }
+  .steps li {
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    padding: 10px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .steps span {
+    font-size: 28px;
+  }
+  .steps p {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .shelf {
+    gap: 40px;
+  }
+  .folder__body {
+    min-height: 0;
+    padding: 18px 16px 16px;
+  }
+  .folder__title {
+    font-size: 25px;
+  }
+  .folder__text {
+    font-size: 13px;
+  }
+  .folder__meta {
+    margin-top: 6px;
+    padding-bottom: 12px;
+  }
+
+  .panel {
+    padding: 16px 14px;
+  }
+  .panel__title {
+    margin-bottom: 10px;
+    font-size: 21px;
+  }
+  .game {
+    gap: 22px;
+  }
+}

@@ -727,3 +727,125 @@
     padding: 90px 0 100px;
   }
 }
+
+/* ---------- Мобильная версия: компактнее ---------- */
+@media (max-width: 560px) {
+  .page-hero {
+    padding: 30px 0 34px;
+  }
+  .page-hero::after {
+    opacity: 0.4;
+  }
+  .crumbs {
+    margin-bottom: 18px;
+  }
+  .page-hero__title {
+    margin-bottom: 14px;
+  }
+  .page-hero__lead {
+    font-size: 16px;
+  }
+  .page-hero__inner {
+    gap: 30px;
+  }
+  .snaps {
+    height: 210px;
+  }
+  .snap--c {
+    display: none;
+  }
+  .section-head {
+    margin-bottom: 26px;
+  }
+  .section-head p:last-child:not(.label) {
+    font-size: 16px;
+  }
+
+  /* карточки героев */
+  .profiles {
+    gap: 8px;
+    padding: 8px;
+  }
+  .profile__info {
+    padding: 22px 18px 4px;
+  }
+  .profile__logo {
+    display: none;
+  }
+  .profile__name {
+    margin-bottom: 12px;
+    font-size: clamp(46px, 14vw, 58px);
+  }
+  .profile__name small {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .profile__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    margin-bottom: 12px;
+    padding-top: 12px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .profile__skills li + li::before {
+    content: "·";
+    margin-right: 10px;
+  }
+  .profile__text {
+    font-size: 13px;
+  }
+  .profile__note {
+    font-size: 24px;
+  }
+  .profile__portrait {
+    min-height: 300px;
+  }
+  .profile__collage,
+  .profile__seal {
+    display: none;
+  }
+
+  .pairs {
+    gap: 16px;
+  }
+  .pair {
+    padding: 20px 18px;
+  }
+  .pair__names {
+    margin-bottom: 8px;
+    font-size: 26px;
+  }
+  .pair p:last-child {
+    font-size: 14px;
+  }
+
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .people article {
+    padding: 16px 14px;
+  }
+  .people h3 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+  .people__actor {
+    margin: 4px 0 8px;
+    font-size: 10px;
+  }
+  .people p:last-child {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .cta {
+    padding: 62px 0 70px;
+  }
+  .cta__actions {
+    gap: 12px;
+    margin-top: 22px;
+  }
+}

@@ -489,3 +489,75 @@
     font-size: 30px;
   }
 }
+
+/* ---------- Мобильная версия: компактнее ---------- */
+@media (max-width: 640px) {
+  .page-hero {
+    padding: 30px 0 26px;
+  }
+  .page-hero::after {
+    opacity: 0.4;
+  }
+  .crumbs {
+    margin-bottom: 16px;
+  }
+  .page-hero__title {
+    margin: 12px 0 14px;
+  }
+  .page-hero__lead {
+    font-size: 16px;
+  }
+  .page-hero__inner {
+    gap: 22px;
+  }
+  .hero-stats {
+    gap: 12px;
+  }
+  .hero-stats dd {
+    font-size: 26px;
+  }
+  .hero-stats > div {
+    min-width: 88px;
+    padding: 10px 12px 8px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .season__bar {
+    padding: 12px 14px;
+  }
+  .season__panel {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 14px 20px;
+  }
+  .poster {
+    width: 92px;
+  }
+  .season__meta {
+    gap: 8px 18px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .season__meta dd {
+    font-size: 16px;
+  }
+  .season__text {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .spoiler {
+    margin-top: 14px;
+  }
+  .season__watch {
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .season__watch span {
+    flex-basis: 100%;
+  }
+  .season__watch a {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+}

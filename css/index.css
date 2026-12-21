@@ -699,3 +699,87 @@
     color: var(--muted);
   }
 }
+
+/* ---------- Мобильная версия: компактнее ---------- */
+@media (max-width: 560px) {
+  .hero__inner {
+    gap: 22px;
+    padding: 34px 0 36px;
+  }
+  .hero__title {
+    margin-bottom: 16px;
+  }
+  .hero__text {
+    font-size: 16px;
+  }
+  .hero__actions {
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .cup {
+    margin: -34px auto -44px;
+    transform: rotate(3deg) scale(0.78);
+  }
+
+  .stats div {
+    padding: 14px 8px;
+  }
+  .stats dd {
+    font-size: 26px;
+  }
+  .stats dt {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .about__text {
+    gap: 14px;
+    font-size: 16px;
+  }
+  .about__text p:first-child::first-letter {
+    font-size: 66px;
+  }
+
+  .redjohn {
+    padding: 60px 0 68px;
+  }
+  .redjohn .label {
+    margin-bottom: 16px;
+  }
+  .redjohn .title {
+    margin-bottom: 22px;
+    font-size: clamp(46px, 14.5vw, 62px);
+    text-shadow: 4px 4px 0 var(--ink);
+  }
+  .redjohn__inner > p:not(.label) {
+    font-size: 16px;
+  }
+  .spoiler {
+    margin-top: 22px;
+  }
+  .spoiler p {
+    margin-top: 18px;
+    padding: 14px 18px;
+    font-size: 26px;
+  }
+
+  .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+  .details article {
+    padding: 22px 14px 16px;
+  }
+  .details span {
+    font-size: 34px;
+  }
+  .details h3 {
+    margin: 6px 0;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+  .details p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}

@@ -514,3 +514,81 @@
     font-size: 16px;
   }
 }
+
+/* ---------- Мобильная версия: компактнее ---------- */
+@media (max-width: 560px) {
+  .page-hero {
+    padding: 30px 0 34px;
+  }
+  .page-hero__inner {
+    gap: 22px;
+  }
+  .page-hero__smile {
+    width: min(170px, 50vw);
+    margin: 0 auto;
+  }
+  .crumbs {
+    margin-bottom: 18px;
+  }
+  .page-hero__title {
+    margin: 12px 0 14px;
+    font-size: clamp(44px, 14vw, 56px);
+  }
+  .page-hero__lead {
+    font-size: 16px;
+  }
+  .section-head {
+    margin-bottom: 26px;
+  }
+  .section-head p:not(.label) {
+    font-size: 16px;
+  }
+
+  .case {
+    gap: 32px;
+  }
+  .file {
+    padding: 28px 18px 20px;
+  }
+  .file__photo {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 14px;
+  }
+  .file__list > div {
+    padding: 8px 0;
+  }
+  .q-list {
+    gap: 12px;
+  }
+  .q-list li {
+    padding: 12px;
+  }
+  .q-list p {
+    font-size: 15px;
+  }
+
+  .steps {
+    gap: 26px;
+  }
+  .step {
+    padding: 22px 18px 18px;
+  }
+  .step__tag {
+    margin-bottom: 6px;
+  }
+  .step h3 {
+    margin-bottom: 8px;
+    font-size: 23px;
+  }
+  .step p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .verdict {
+    padding: 40px 20px 38px;
+  }
+  .verdict__warn {
+    font-size: 15px;
+  }
+}
