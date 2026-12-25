@@ -1,3 +1,26 @@
+// ---------- Тема (светлая / тёмная) ----------
+const THEME_KEY = "theme";
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+const readSavedTheme = () => {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === "dark" || saved === "light" ? saved : null;
+  } catch {
+    return null;
+  }
+};
+
+// если тему ни разу не выбирали, берём настройку системы
+const getTheme = () =>
+  readSavedTheme() || (darkQuery.matches ? "dark" : "light");
+
+const applyTheme = (theme) => {
+  document.documentElement.setAttribute("data-theme", theme);
+};
+
+applyTheme(getTheme());
+
 const header = document.querySelector("header");
 
 // const isMainPage = window.location.pathname.includes("index");
@@ -116,6 +139,59 @@ if (headerInner && mainNav) {
   burger.innerHTML = "<span></span><span></span><span></span>";
   mainNav.id = "main-nav";
   headerInner.insertBefore(burger, mainNav);
+
+  // кнопка переключения темы
+  const themeToggle = document.createElement("button");
+  themeToggle.className = "theme-toggle";
+  themeToggle.type = "button";
+  themeToggle.innerHTML = `
+    <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
+    </svg>
+    <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="currentColor" />
+      <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+    </svg>
+  `;
+  headerInner.insertBefore(themeToggle, burger);
+
+  const updateThemeToggle = () => {
+    const isDark = document.documentElement.dataset.theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Включить светлую тему" : "Включить тёмную тему",
+    );
+    themeToggle.title = isDark ? "Светлая тема" : "Тёмная тема";
+  };
+
+  themeToggle.addEventListener("click", () => {
+    const next =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {}
+    updateThemeToggle();
+  });
+
+  // тема изменилась в другой вкладке
+  window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY) {
+      applyTheme(getTheme());
+      updateThemeToggle();
+    }
+  });
+
+  // пользователь не выбирал тему сам: следим за системной
+  darkQuery.addEventListener("change", () => {
+    if (!readSavedTheme()) {
+      applyTheme(getTheme());
+      updateThemeToggle();
+    }
+  });
+
+  updateThemeToggle();
 
   const setMenu = (open) => {
     header.classList.toggle("is-open", open);

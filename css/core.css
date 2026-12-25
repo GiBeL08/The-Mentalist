@@ -331,7 +331,7 @@ button:disabled,
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(230, 222, 206, 0.93);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--ink);
 }
@@ -909,4 +909,259 @@ body.modal-open {
     padding: 16px 0 20px;
     font-size: 12px;
   }
+}
+
+/* ==========================================================
+   ТЁМНАЯ ТЕМА
+   Включается атрибутом data-theme="dark" на <html>.
+   Его ставит маленький скрипт в <head> и js/main.js.
+   Светлая тема — обычные стили выше, их мы не трогаем.
+   ========================================================== */
+
+:root {
+  --header-bg: rgba(230, 222, 206, 0.93);
+}
+
+/* ---------- Кнопка-переключатель (обе темы) ---------- */
+.theme-toggle {
+  order: 3;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.theme-toggle:hover {
+  background: var(--tape);
+  color: #181411;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--red);
+}
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+.theme-toggle__sun {
+  display: none;
+}
+html[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+html[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+@media (max-width: 960px) {
+  .theme-toggle {
+    order: 0;
+    margin-left: auto;
+    margin-right: -12px;
+  }
+}
+
+/* ---------- Палитра ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16110d;
+  --bg-alt: #1e1814;
+  --card: #281f18;
+  --ink: #efe6d2;
+  --muted: #aa9e8c;
+  --red: #d62632;
+  --red-dark: #a3121c;
+  --red-bright: #ff4d58;
+  --navy: #2a3b66;
+  --tape: #d9b95f;
+  --line: rgba(239, 230, 210, 0.22);
+  --shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 28px -8px rgba(0, 0, 0, 0.75);
+  --header-bg: rgba(22, 17, 13, 0.94);
+  --cursor-cup:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M21.6%2021.6L27.8%2027.8%22%20stroke%3D%22%23efe6d2%22%20stroke-width%3D%227.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21.6%2021.6L27.8%2027.8%22%20stroke%3D%22%23b3121b%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2024L27%2027%22%20stroke%3D%22%23d62632%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19.6%2019.6L22.4%2022.4%22%20stroke%3D%22%23efe6d2%22%20stroke-width%3D%226.2%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M20%2020L22%2022%22%20stroke%3D%22%23e2c470%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22butt%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20r%3D%229.2%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%22.08%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20r%3D%229.2%22%20fill%3D%22none%22%20stroke%3D%22%23efe6d2%22%20stroke-width%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20r%3D%227.4%22%20fill%3D%22none%22%20stroke%3D%22%23e2c470%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M7.6%2011.4A5.4%205.4%200%200%201%2011.6%207.3%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.9%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")
+      12 12,
+    pointer;
+}
+
+/* ---------- «Бумажные» блоки остаются светлыми и в тёмной теме ---------- */
+html[data-theme="dark"]
+  :is(
+    .redjohn,
+    .cta,
+    .verdict,
+    .trail,
+    .thread--red,
+    .modal__window,
+    .fold__sheet,
+    .clue,
+    .suspect
+  ) {
+  --bg: #e6dece;
+  --bg-alt: #dbd1bc;
+  --card: #f5f0e5;
+  --ink: #181411;
+  --muted: #5d544a;
+  --red: #b3121b;
+  --red-dark: #7a0a10;
+  --red-bright: #d62632;
+  --navy: #1f2b47;
+  --tape: #e2c470;
+  --line: rgba(24, 20, 17, 0.25);
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 16px 28px -8px rgba(45, 28, 10, 0.4);
+}
+html[data-theme="dark"] :is(.modal__window, .fold__sheet, .clue, .suspect) {
+  color: var(--ink);
+}
+/* синяя карточка Патрика: цвет текста светлый, фон остаётся синим */
+html[data-theme="dark"] .card--main {
+  --card: #f5f0e5;
+}
+/* подвал темнее фона страницы, чтобы его было видно */
+html[data-theme="dark"] .footer {
+  --bg: #e6dece;
+  --bg-alt: #dbd1bc;
+  --card: #f5f0e5;
+  --ink: #181411;
+  --muted: #5d544a;
+  --red: #b3121b;
+  --red-dark: #7a0a10;
+  --red-bright: #d62632;
+  --navy: #1f2b47;
+  --tape: #e2c470;
+  --line: rgba(24, 20, 17, 0.25);
+  --ink: #0c0907;
+  --muted: #aa9e8c;
+}
+html[data-theme="dark"] .nf-foot {
+  background: #0c0907;
+}
+
+/* ---------- Общие мелочи ---------- */
+html[data-theme="dark"] ::selection {
+  color: #f5f0e5;
+}
+html[data-theme="dark"] .label {
+  color: #181411;
+}
+html[data-theme="dark"] .button--red,
+html[data-theme="dark"] .button--red:hover,
+html[data-theme="dark"] .logo span {
+  color: #f5f0e5;
+}
+html[data-theme="dark"] .footer__case .button--red,
+html[data-theme="dark"] .footer__case .button--red:hover {
+  color: var(--ink);
+}
+html[data-theme="dark"] .nav a:hover,
+html[data-theme="dark"] .nav a[aria-current="page"] {
+  color: var(--red-bright);
+}
+html[data-theme="dark"] .header.is-open .burger span {
+  background: #f5f0e5;
+}
+
+/* ---------- Главная ---------- */
+html[data-theme="dark"] .hero__title em {
+  color: #f5f0e5;
+}
+html[data-theme="dark"] .stats {
+  background: rgba(40, 31, 24, 0.85);
+}
+@media (min-width: 561px) {
+  html[data-theme="dark"] .seasons li:hover p,
+  html[data-theme="dark"] .seasons li:hover span {
+    color: #5d544a;
+  }
+}
+
+/* ---------- Страница «Команда» ---------- */
+html[data-theme="dark"] .profiles {
+  background: #0c0907;
+}
+html[data-theme="dark"] .profile__logo span {
+  color: #f5f0e5;
+}
+html[data-theme="dark"] .profile--rigsby {
+  --name: #8da2dc;
+}
+html[data-theme="dark"] .profile--lisbon {
+  --c2: #0c0907;
+}
+html[data-theme="dark"] .profile__seal {
+  mix-blend-mode: normal;
+  color: rgba(239, 230, 210, 0.35);
+  border-color: rgba(239, 230, 210, 0.35);
+}
+html[data-theme="dark"] .profile__seal::before {
+  border-color: rgba(239, 230, 210, 0.3);
+}
+/* пустые рамки под фото остаются светлыми, текст на них тёмный */
+html[data-theme="dark"] .slot {
+  --muted: #5d544a;
+  --ink: #181411;
+}
+
+/* ---------- «О сериале» и «Красный Джон»: печати ---------- */
+html[data-theme="dark"] .stamp {
+  mix-blend-mode: normal;
+  color: var(--red-bright);
+}
+html[data-theme="dark"] .page-hero .stamp {
+  background: rgba(40, 31, 24, 0.8);
+  border-color: var(--red);
+  outline-color: var(--red);
+}
+
+/* ---------- Сезоны ---------- */
+html[data-theme="dark"] .season[open] > .season__bar {
+  background: #0c0907;
+}
+html[data-theme="dark"] .season__eps,
+html[data-theme="dark"] .season__watch a:hover {
+  color: #181411;
+}
+html[data-theme="dark"] .season .spoiler summary {
+  color: var(--red-bright);
+}
+html[data-theme="dark"] .season .spoiler[open] summary {
+  color: #fff;
+}
+
+/* ---------- Детали ---------- */
+html[data-theme="dark"] .tabs__btn:hover,
+html[data-theme="dark"] .tabs__btn.is-active {
+  color: #181411;
+}
+html[data-theme="dark"] .tabs__btn:hover span {
+  color: #7a0a10;
+}
+html[data-theme="dark"] .tabs__btn.is-active span {
+  color: var(--red);
+}
+
+/* ---------- Расследование (игра) ---------- */
+html[data-theme="dark"] .tab.is-active,
+html[data-theme="dark"] .back:hover {
+  color: #181411;
+}
+html[data-theme="dark"] .toast,
+html[data-theme="dark"] .case-top__level {
+  color: var(--red-bright);
+}
+html[data-theme="dark"] .spot.is-found::after {
+  color: #181411;
+}
+html[data-theme="dark"] .folder,
+html[data-theme="dark"] .folder__tab {
+  color: #181411;
+}
+html[data-theme="dark"] .folder--l4,
+html[data-theme="dark"] .folder--l4 .folder__tab {
+  color: #fff;
 }
