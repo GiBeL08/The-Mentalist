@@ -1,10 +1,10 @@
 // ---------- Тема (светлая / тёмная) ----------
-const THEME_KEY = "theme";
+const themeKey = "theme";
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 const readSavedTheme = () => {
   try {
-    const saved = localStorage.getItem(THEME_KEY);
+    const saved = localStorage.getItem(themeKey);
     return saved === "dark" || saved === "light" ? saved : null;
   } catch {
     return null;

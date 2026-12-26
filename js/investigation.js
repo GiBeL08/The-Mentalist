@@ -1,7 +1,19 @@
-(function () {
+(async function () {
   "use strict";
 
-  const CASES = window.MENTALIST_CASES || [];
+  // дела загружаются из JSON-файла
+  async function loadCases() {
+    try {
+      const res = await fetch("../data/cases.json");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    } catch (err) {
+      console.error("Не удалось загрузить дела:", err);
+      return [];
+    }
+  }
+
+  const CASES = await loadCases();
   const LEVELS = ["", "Лёгкое", "Среднее", "Сложное", "Эксперт"];
   const STORE = "mentalist-cases-v1";
   const CARD_W = 184;
