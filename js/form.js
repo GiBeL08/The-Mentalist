@@ -1,63 +1,10 @@
-const BOT_TOKEN = "9251711578:AAEc3vRFExICMcVgSHH98xXU1GBy9F7UwuI";
-const CHAT_ID = "@CBI_Group";
-
-const escapeHtml = (value = "") =>
-  String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-
-const formatTelegramMessage = ({ name, email, message }) => {
-  const safeName = escapeHtml(name);
-  const safeEmail = escapeHtml(email);
-  const safeMessage = escapeHtml(message);
-
-  return [
-    "🚨 <b>Новое дело · CBI</b>",
-    "",
-    `<b>Имя:</b> ${safeName}`,
-    `<b>Email:</b> <code>${safeEmail}</code>`,
-    "",
-    "<b>Сообщение:</b>",
-    safeMessage,
-  ].join("\n");
-};
-
 const postRequest = async (data) => {
-  const send = (payload) =>
-    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    }).then((response) => response.json());
-
-  const result = await send({
-    chat_id: CHAT_ID,
-    text: formatTelegramMessage(data),
-    parse_mode: "HTML",
-    disable_web_page_preview: true,
+  const response = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
   });
-
-  if (
-    !result.ok &&
-    /parse entities|can't parse/i.test(result.description || "")
-  ) {
-    return send({
-      chat_id: CHAT_ID,
-      text: [
-        "Новое дело · CBI",
-        "",
-        `Имя: ${data.name}`,
-        `Email: ${data.email}`,
-        "",
-        "Сообщение:",
-        data.message,
-      ].join("\n"),
-      disable_web_page_preview: true,
-    });
-  }
-
-  return result;
+  return response.json();
 };
 
 // ---------- Модальное окно ----------
@@ -174,7 +121,9 @@ form.addEventListener("submit", async (e) => {
       const result = await postRequest(payload);
 
       if (!result.ok) {
-        throw new Error(result.description || "Ошибка Telegram API");
+        throw new Error(
+          result.description || result.error || "Ошибка отправки",
+        );
       }
 
       form.reset();
