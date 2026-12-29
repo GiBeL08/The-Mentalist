@@ -44,6 +44,8 @@ const generateLinks = () => {
 };
 
 const generateHeader = () => {
+  if (!header) return;
+
   header.innerHTML = `
   <div class="container header__inner">
     <a class="logo" href="${isMainPage ? "index.html" : "../index.html"}">Мента<span>лист</span></a>
@@ -126,8 +128,8 @@ const generateFooter = () => {
 
 if (footer) generateFooter();
 
-const headerInner = header.querySelector(".header__inner");
-const mainNav = header.querySelector(".nav");
+const headerInner = header?.querySelector(".header__inner");
+const mainNav = header?.querySelector(".nav");
 
 if (headerInner && mainNav) {
   const burger = document.createElement("button");
@@ -170,14 +172,14 @@ if (headerInner && mainNav) {
       document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
     try {
-      localStorage.setItem(THEME_KEY, next);
+      localStorage.setItem(themeKey, next);
     } catch {}
     updateThemeToggle();
   });
 
   // тема изменилась в другой вкладке
   window.addEventListener("storage", (e) => {
-    if (e.key === THEME_KEY) {
+    if (e.key === themeKey) {
       applyTheme(getTheme());
       updateThemeToggle();
     }
@@ -222,317 +224,166 @@ if (headerInner && mainNav) {
       a.setAttribute("aria-current", "page");
   });
 }
-// ---------- Модальное окно ----------
-const modalHTML = `
-  <div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal__window">
-      <button class="modal__close" type="button" aria-label="Закрыть окно" data-modal-close>×</button>
 
-      <div class="modal__meta">
-        <span class="modal__case">Дело № 0000</span>
-        <span class="modal__stamp">Конфиденциально</span>
-      </div>
-
-      <p class="label">Новое дело</p>
-      <h2 class="modal__title" id="modal-title">Написать в CBI</h2>
-
-      <form id="contact-form" novalidate>
-        <div class="modal__field">
-          <label for="modal-name">Имя</label>
-          <input id="modal-name" type="text" placeholder="Как к вам обращаться" />
-          <p class="modal__error" id="modal-name-error"></p>
-        </div>
-        <div class="modal__field">
-          <label for="modal-email">Email</label>
-          <input id="modal-email" type="email" placeholder="name@example.com" />
-          <p class="modal__error" id="modal-email-error"></p>
-        </div>
-        <div class="modal__field">
-          <label for="modal-message">Сообщение</label>
-          <textarea id="modal-message" rows="4" placeholder="Опишите, что вы заметили"></textarea>
-          <p class="modal__error" id="modal-message-error"></p>
-        </div>
-
-        <p class="modal__status" role="status" aria-live="polite"></p>
-
-        <div class="modal__actions">
-          <button class="button button--red" type="submit">Отправить</button>
-          <button class="button" type="button" data-modal-close>Отмена</button>
-        </div>
-      </form>
-    </div>
-  </div>
-`;
-
-document.body.insertAdjacentHTML("beforeend", modalHTML);
-
-const modal = document.querySelector("#contact-modal");
-const form = document.querySelector("#contact-form");
-const formFields = form.querySelectorAll("input, textarea");
-const formStatus = form.querySelector(".modal__status");
-let lastFocused = null;
-
-// ---------- Валидация формы ----------
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const validators = {
-  "modal-name": (value) => {
-    if (!value) return "Введите имя";
-    if (value.length < 2) return "Имя слишком короткое: минимум 2 символа";
-    if (/\d/.test(value)) return "В имени не должно быть цифр";
-    return "";
-  },
-  "modal-email": (value) => {
-    if (!value) return "Введите email";
-    if (!emailPattern.test(value)) return "Формат email: name@example.com";
-    return "";
-  },
-  "modal-message": (value) => {
-    if (!value) return "Напишите сообщение";
-    if (value.length < 10)
-      return "Сообщение слишком короткое: минимум 10 символов";
-    return "";
-  },
-};
-
-const showError = (field, message) => {
-  document.querySelector(`#${field.id}-error`).textContent = message;
-  field.classList.toggle("is-invalid", Boolean(message));
-  field.setAttribute("aria-invalid", String(Boolean(message)));
-};
-
-const validateField = (field) => {
-  const message = validators[field.id](field.value.trim());
-  showError(field, message);
-  return message === "";
-};
-
-const resetForm = () => {
-  form.reset();
-  formFields.forEach((field) => {
-    showError(field, "");
-    field.removeAttribute("aria-invalid");
-  });
-  formStatus.textContent = "";
-};
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const results = [...formFields].map(validateField);
-
-  if (results.every(Boolean)) {
-    form.reset();
-    formStatus.textContent = "Дело принято. Мы изучим ваше сообщение.";
-  } else {
-    formStatus.textContent = "";
-    form.querySelector(".is-invalid").focus();
-  }
-});
-
-form.addEventListener("input", (e) => {
-  formStatus.textContent = "";
-  if (e.target.classList.contains("is-invalid")) validateField(e.target);
-});
-
-// ---------- Открытие и закрытие ----------
-const openModal = () => {
-  lastFocused = document.activeElement;
-  modal.classList.add("is-open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
-  modal.querySelector(".modal__close").focus();
-};
-
-const closeModal = () => {
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
-  resetForm();
-  if (lastFocused) lastFocused.focus();
-};
-
-document.addEventListener("click", (e) => {
-  if (e.target.closest("[data-modal-open]")) {
-    openModal();
-  } else if (e.target.closest("[data-modal-close]") || e.target === modal) {
-    closeModal();
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
-});
-
+// ---------- Слайдер (если есть на странице) ----------
 const tabSliderButtons = document.querySelectorAll(".tabs__btn");
 const tabSliderPanel = document.querySelectorAll(".slider__panel");
-
-const hide = () => {
-  tabSliderButtons.forEach((button) => {
-    button.classList.remove("is-active");
-  });
-
-  tabSliderPanel.forEach((panel) => {
-    panel.classList.remove("is-active");
-  });
-};
-
-const show = (i) => {
-  tabSliderButtons[i].classList.add("is-active");
-  tabSliderPanel[i].classList.add("is-active");
-};
-
-hide();
-show(0);
-
-tabSliderButtons.forEach((button, index) => {
-  button.onclick = () => {
-    hide();
-    show(index);
-  };
-});
-
 const sliderPrev = document.querySelector("#slider-prev");
 const sliderNext = document.querySelector("#slider-next");
 const sliderCurrent = document.querySelector("#slider-current");
+const sliderTrack = document.querySelector(".slider__track");
+const sliderViewport = document.querySelector(".slider__viewport");
 
-const updateSliderNavigation = () => {
-  const activeIndex = [...tabSliderPanel].findIndex((panel) =>
-    panel.classList.contains("is-active"),
-  );
+if (tabSliderButtons.length && tabSliderPanel.length) {
+  const hide = () => {
+    tabSliderButtons.forEach((button) => {
+      button.classList.remove("is-active");
+    });
 
-  sliderCurrent.textContent = String(activeIndex + 1).padStart(2, "0");
+    tabSliderPanel.forEach((panel) => {
+      panel.classList.remove("is-active");
+    });
+  };
 
-  sliderPrev.disabled = activeIndex === 0;
-  sliderNext.disabled = activeIndex === tabSliderPanel.length - 1;
-};
+  const show = (i) => {
+    tabSliderButtons[i].classList.add("is-active");
+    tabSliderPanel[i].classList.add("is-active");
+  };
 
-const changeSlide = (direction) => {
-  const activeIndex = [...tabSliderPanel].findIndex((panel) =>
-    panel.classList.contains("is-active"),
-  );
+  const getActiveIndex = () =>
+    [...tabSliderPanel].findIndex((panel) =>
+      panel.classList.contains("is-active"),
+    );
 
-  const nextIndex = activeIndex + direction;
+  const updateSliderNavigation = () => {
+    const activeIndex = getActiveIndex();
 
-  if (nextIndex < 0 || nextIndex >= tabSliderPanel.length) {
-    return;
-  }
+    if (sliderCurrent) {
+      sliderCurrent.textContent = String(activeIndex + 1).padStart(2, "0");
+    }
+    if (sliderPrev) sliderPrev.disabled = activeIndex === 0;
+    if (sliderNext) {
+      sliderNext.disabled = activeIndex === tabSliderPanel.length - 1;
+    }
+  };
+
+  const changeSlide = (direction) => {
+    const activeIndex = getActiveIndex();
+    const nextIndex = activeIndex + direction;
+
+    if (nextIndex < 0 || nextIndex >= tabSliderPanel.length) {
+      return;
+    }
+
+    hide();
+    show(nextIndex);
+    updateSliderNavigation();
+  };
 
   hide();
-  show(nextIndex);
-  updateSliderNavigation();
-};
+  show(0);
 
-sliderPrev.addEventListener("click", () => {
-  changeSlide(-1);
-});
-
-sliderNext.addEventListener("click", () => {
-  changeSlide(1);
-});
-
-tabSliderButtons.forEach((button) => {
-  button.addEventListener("click", updateSliderNavigation);
-});
-
-updateSliderNavigation();
-
-const sliderTrack = document.querySelector(".slider__track");
-
-const setSliderHeight = () => {
-  const maxHeight = Math.max(
-    ...[...tabSliderPanel].map((panel) => {
-      const previousDisplay = panel.style.display;
-
-      panel.style.display = "block";
-      const height = panel.scrollHeight;
-      panel.style.display = previousDisplay;
-
-      return height;
-    }),
-  );
-
-  sliderTrack.style.minHeight = `${maxHeight}px`;
-};
-
-setSliderHeight();
-
-window.addEventListener("resize", setSliderHeight);
-
-// --- Свайп на мобилке ---
-const sliderViewport = document.querySelector(".slider__viewport");
-const mobileSlider = window.matchMedia("(max-width: 700px)");
-let sliderScrollLock = false;
-let sliderLockTimer;
-let sliderIdleTimer;
-let sliderTicking = false;
-
-const getActiveIndex = () =>
-  [...tabSliderPanel].findIndex((panel) =>
-    panel.classList.contains("is-active"),
-  );
-
-// высоту подгоняем только когда свайп закончился
-const fitSliderViewport = () => {
-  if (!mobileSlider.matches) {
-    sliderViewport.style.height = "";
-    return;
-  }
-
-  sliderViewport.style.height = `${tabSliderPanel[getActiveIndex()].offsetHeight}px`;
-};
-
-const syncSliderWithScroll = () => {
-  sliderTicking = false;
-
-  const index = Math.round(
-    sliderViewport.scrollLeft / sliderViewport.clientWidth,
-  );
-
-  if (index !== getActiveIndex() && tabSliderPanel[index]) {
-    hide();
-    show(index);
-    updateSliderNavigation();
-  }
-};
-
-sliderViewport.addEventListener(
-  "scroll",
-  () => {
-    if (!mobileSlider.matches || sliderScrollLock) {
-      return;
-    }
-
-    if (!sliderTicking) {
-      sliderTicking = true;
-      requestAnimationFrame(syncSliderWithScroll);
-    }
-
-    clearTimeout(sliderIdleTimer);
-    sliderIdleTimer = setTimeout(fitSliderViewport, 120);
-  },
-  { passive: true },
-);
-
-tabSliderButtons.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    if (!mobileSlider.matches) {
-      return;
-    }
-
-    sliderScrollLock = true;
-    clearTimeout(sliderLockTimer);
-    sliderLockTimer = setTimeout(() => {
-      sliderScrollLock = false;
-      fitSliderViewport();
-    }, 500);
-
-    sliderViewport.scrollTo({
-      left: index * sliderViewport.clientWidth,
-      behavior: "smooth",
-    });
+  tabSliderButtons.forEach((button, index) => {
+    button.onclick = () => {
+      hide();
+      show(index);
+      updateSliderNavigation();
+    };
   });
-});
 
-window.addEventListener("resize", fitSliderViewport);
-fitSliderViewport();
+  sliderPrev?.addEventListener("click", () => changeSlide(-1));
+  sliderNext?.addEventListener("click", () => changeSlide(1));
+  updateSliderNavigation();
+
+  const setSliderHeight = () => {
+    if (!sliderTrack) return;
+
+    const maxHeight = Math.max(
+      ...[...tabSliderPanel].map((panel) => {
+        const previousDisplay = panel.style.display;
+        panel.style.display = "block";
+        const height = panel.scrollHeight;
+        panel.style.display = previousDisplay;
+        return height;
+      }),
+    );
+
+    sliderTrack.style.minHeight = `${maxHeight}px`;
+  };
+
+  setSliderHeight();
+  window.addEventListener("resize", setSliderHeight);
+
+  // --- Свайп на мобилке ---
+  if (sliderViewport) {
+    const mobileSlider = window.matchMedia("(max-width: 700px)");
+    let sliderScrollLock = false;
+    let sliderLockTimer;
+    let sliderIdleTimer;
+    let sliderTicking = false;
+
+    const fitSliderViewport = () => {
+      if (!mobileSlider.matches) {
+        sliderViewport.style.height = "";
+        return;
+      }
+
+      sliderViewport.style.height = `${tabSliderPanel[getActiveIndex()].offsetHeight}px`;
+    };
+
+    const syncSliderWithScroll = () => {
+      sliderTicking = false;
+
+      const index = Math.round(
+        sliderViewport.scrollLeft / sliderViewport.clientWidth,
+      );
+
+      if (index !== getActiveIndex() && tabSliderPanel[index]) {
+        hide();
+        show(index);
+        updateSliderNavigation();
+      }
+    };
+
+    sliderViewport.addEventListener(
+      "scroll",
+      () => {
+        if (!mobileSlider.matches || sliderScrollLock) {
+          return;
+        }
+
+        if (!sliderTicking) {
+          sliderTicking = true;
+          requestAnimationFrame(syncSliderWithScroll);
+        }
+
+        clearTimeout(sliderIdleTimer);
+        sliderIdleTimer = setTimeout(fitSliderViewport, 120);
+      },
+      { passive: true },
+    );
+
+    tabSliderButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        if (!mobileSlider.matches) {
+          return;
+        }
+
+        sliderScrollLock = true;
+        clearTimeout(sliderLockTimer);
+        sliderLockTimer = setTimeout(() => {
+          sliderScrollLock = false;
+          fitSliderViewport();
+        }, 500);
+
+        sliderViewport.scrollTo({
+          left: index * sliderViewport.clientWidth,
+          behavior: "smooth",
+        });
+      });
+    });
+
+    window.addEventListener("resize", fitSliderViewport);
+    fitSliderViewport();
+  }
+}
