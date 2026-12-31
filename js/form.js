@@ -59,6 +59,7 @@ const form = document.querySelector("#contact-form");
 const formFields = form.querySelectorAll("input, textarea");
 const formStatus = form.querySelector(".modal__status");
 let lastFocused = null;
+let successCloseTimer = null;
 
 // ---------- Валидация формы ----------
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -131,6 +132,7 @@ form.addEventListener("submit", async (e) => {
 
       form.reset();
       formStatus.textContent = "Дело принято. Мы изучим ваше сообщение.";
+      successCloseTimer = window.setTimeout(closeModal, 3000);
     } catch (error) {
       formStatus.textContent =
         "Не удалось отправить сообщение. Попробуйте позже.";
@@ -151,6 +153,8 @@ form.addEventListener("input", (e) => {
 
 // ---------- Открытие и закрытие ----------
 const openModal = () => {
+  window.clearTimeout(successCloseTimer);
+  successCloseTimer = null;
   lastFocused = document.activeElement;
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
@@ -159,6 +163,8 @@ const openModal = () => {
 };
 
 const closeModal = () => {
+  window.clearTimeout(successCloseTimer);
+  successCloseTimer = null;
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
