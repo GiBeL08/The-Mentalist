@@ -4,7 +4,7 @@
   // дела загружаются из JSON-файла
   async function loadCases() {
     try {
-      const res = await fetch("../data/cases.json");
+      const res = await fetch("/data/cases.json");
       if (!res.ok) throw new Error("HTTP " + res.status);
       return await res.json();
     } catch (err) {
