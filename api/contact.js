@@ -3,10 +3,54 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: "Method Not Allowed" });
   }
 
-  const { name, email, message } = req.body || {};
+  const forwardedHost = req.headers["x-forwarded-host"] || req.headers.host;
+  const forwardedProto =
+    (req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
+  if (!forwardedHost) {
+    return res.status(403).json({ ok: false, error: "Forbidden" });
+  }
 
-  if (!name || !email || !message) {
+  try {
+    const origin = new URL(req.headers.origin);
+    const expectedOrigin = new URL(`${forwardedProto}://${forwardedHost}`);
+    if (origin.origin !== expectedOrigin.origin) {
+      return res.status(403).json({ ok: false, error: "Forbidden" });
+    }
+  } catch {
+    return res.status(403).json({ ok: false, error: "Forbidden" });
+  }
+
+  const contentLength = Number(req.headers["content-length"]);
+  if (Number.isFinite(contentLength) && contentLength > 4096) {
+    return res.status(413).json({ ok: false, error: "Request Too Large" });
+  }
+
+  const body = req.body;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
     return res.status(400).json({ ok: false, error: "Заполните все поля" });
+  }
+
+  const { name, email, message } = body;
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof message !== "string"
+  ) {
+    return res.status(400).json({ ok: false, error: "Некорректные данные" });
+  }
+
+  const cleanName = name.trim();
+  const cleanEmail = email.trim();
+  const cleanMessage = message.trim();
+  if (
+    cleanName.length < 2 ||
+    cleanName.length > 80 ||
+    cleanEmail.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail) ||
+    cleanMessage.length < 10 ||
+    cleanMessage.length > 2000
+  ) {
+    return res.status(400).json({ ok: false, error: "Некорректные данные" });
   }
 
   const escapeHtml = (value = "") =>
@@ -18,21 +62,21 @@ export default async function handler(req, res) {
   const htmlText = [
     "🚨 <b>Новое дело · CBI</b>",
     "",
-    `<b>Имя:</b> ${escapeHtml(name)}`,
-    `<b>Email:</b> <code>${escapeHtml(email)}</code>`,
+    `<b>Имя:</b> ${escapeHtml(cleanName)}`,
+    `<b>Email:</b> <code>${escapeHtml(cleanEmail)}</code>`,
     "",
     "<b>Сообщение:</b>",
-    escapeHtml(message),
+    escapeHtml(cleanMessage),
   ].join("\n");
 
   const plainText = [
     "Новое дело · CBI",
     "",
-    `Имя: ${name}`,
-    `Email: ${email}`,
+    `Имя: ${cleanName}`,
+    `Email: ${cleanEmail}`,
     "",
     "Сообщение:",
-    message,
+    cleanMessage,
   ].join("\n");
 
   const sendToTelegram = (payload) =>

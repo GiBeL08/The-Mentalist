@@ -4,14 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 — страница не найдена · Менталист</title>
-    <link rel="stylesheet" href="/css/core.css" />
-    <link rel="stylesheet" href="/css/404.css" />
+    <script>
+      const projectBase =
+        location.pathname === "/The-Mentalist" ||
+        location.pathname.startsWith("/The-Mentalist/")
+          ? "/The-Mentalist/"
+          : "/";
+      document.write(`<base href="${projectBase}">`);
+    </script>
+    <link rel="stylesheet" href="css/core.css" />
+    <link rel="stylesheet" href="css/404.css" />
   </head>
   <body>
     <header class="header">
       <div class="container header__inner">
-        <a class="logo" href="/">Мента<span>лист</span></a>
-        <a class="button button--red nf-home" href="/">На главную</a>
+        <a class="logo" href="index.html">Мента<span>лист</span></a>
+        <a class="button button--red nf-home" href="index.html">На главную</a>
       </div>
     </header>
 
@@ -25,8 +33,8 @@
             она просто никогда не существовала. Вернёмся к делам, которые есть.
           </p>
           <div class="nf__actions">
-            <a class="button button--red" href="/">На главную</a>
-            <a class="button" href="/pages/team.html">Открыть команду</a>
+            <a class="button button--red" href="index.html">На главную</a>
+            <a class="button" href="pages/team.html">Открыть команду</a>
           </div>
         </div>
 
