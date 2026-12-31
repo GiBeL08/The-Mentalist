@@ -1,5 +1,8 @@
 const postRequest = async (data) => {
-  const response = await fetch(new URL("api/contact", document.baseURI), {
+  const contactUrl = window.location.pathname.includes("/pages/")
+    ? "../api/contact"
+    : "api/contact";
+  const response = await fetch(contactUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
